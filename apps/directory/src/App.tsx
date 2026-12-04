@@ -91,7 +91,7 @@ const SearchBar = ({ onSubmit }: { onSubmit: (text?: string) => void }) => {
         <form className="Search-Form" onSubmit={handleSubmit}>
           {/* Clicking the Label focuses the cursor onto the form input */}
           <label htmlFor="Search-Input" className="Search-Label">
-            <Icon family="FontAwesome" name="search" className="Search-Icon" />
+            <Icon family="FontAwesome5" name="search" className="Search-Icon" />
           </label>
           <input
             type="text"
