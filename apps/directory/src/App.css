@@ -102,9 +102,17 @@ body {
 .Result-Icon-Container {
   width: 50%;
   padding: 20px;
+  border: 0;
+  font: inherit;
+  color: inherit;
   text-align: center;
+  cursor: pointer;
   outline: 1px solid #eee;
   background-color: #fff;
+}
+
+.Result-Icon-Container:focus-visible {
+  outline: 2px solid #23527c;
 }
 
 @media (min-width: 480px) {
@@ -136,10 +144,25 @@ body {
 }
 
 .Result-Icon-Name {
+  display: block;
   font-size: 14px;
   font-weight: normal;
   opacity: 0.8;
   margin: 10px 0 0 0;
+}
+
+.Result-Icon-Status {
+  display: block;
+  margin-top: 6px;
+  font-size: 12px;
+  color: #23527c;
+  opacity: 0;
+}
+
+.Result-Icon-Container:hover .Result-Icon-Status,
+.Result-Icon-Container:focus-visible .Result-Icon-Status,
+.Result-Icon-Status--copied {
+  opacity: 1;
 }
 
 .Family-Links-Container {
