@@ -157,7 +157,7 @@ pnpm prepare
 
 Some packages (`icomoon`, `fontello`, `fontawesome5-pro`, `fontawesome6-pro` and all `fontawesome-pro-*` variants) have `copyCustomFonts: true` in their `.yo-rc.json`. These packages do not ship font files — users must provide them in a `rnvi-fonts/<package-name>/` directory in their app.
 
-On iOS, the podspec copies fonts from `rnvi-fonts/` into the pod's `fonts/` directory during `pod install`. This is necessary because CocoaPods cannot resolve `s.resources` paths that traverse out of a symlinked pod directory (common in monorepos using pnpm/yarn workspaces).
+On iOS, each pro package's podspec copies the `.ttf` files from `<fontDir>/<package-name>/` into the pod's `fonts/` directory during `pod install`. `fontDir` defaults to `rnvi-fonts` and can be changed with `reactNativeVectorIcons.fontDir` in the app's `package.json`. This is necessary because CocoaPods cannot resolve `s.resources` paths that traverse out of a symlinked pod directory (common in monorepos using pnpm/yarn workspaces).
 
 ### Testing pro fonts in the icon-explorer
 
