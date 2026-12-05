@@ -12,19 +12,7 @@ If you would like to submit a feature request or report a bug, we encourage you 
 
 ## Submitting a Pull Request
 
-If you wish to submit a pull request for a new feature or issue, you should start by forking this repository first. This should get you setup on your local machine:
-
-1. [Fork the repository](https://github.com/oblador/react-native-vector-icons/fork) on GitHub and clone your fork.
-2. Add this repository as `upstream` and create a branch from its `master`:
-
-   ```sh
-   git remote add upstream https://github.com/oblador/react-native-vector-icons.git
-   git fetch upstream
-   git checkout -b <branch-name> upstream/master
-   ```
-
-3. Make your change, then follow the [development workflow](#development-workflow) below to install dependencies, lint and test.
-4. Push the branch to your fork and open a pull request against `master` of `oblador/react-native-vector-icons`.
+If you wish to submit a pull request for a new feature or issue, you should start by [forking this repository](https://github.com/oblador/react-native-vector-icons/fork) first, then follow the [development workflow](#development-workflow) below to install dependencies, lint and test.
 
 ## Development workflow
 
@@ -69,35 +57,6 @@ To run the example app on iOS:
 ```sh
 pnpm --filter @react-native-vector-icons/icon-explorer ios
 ```
-
-By default, the example is configured to build with the old architecture. To run the example with the new architecture, you can do the following:
-
-1. For Android, run:
-
-   ```sh
-   ORG_GRADLE_PROJECT_newArchEnabled=true pnpm --filter @react-native-vector-icons/icon-explorer android
-   ```
-
-2. For iOS, run:
-
-   ```sh
-   cd apps/icon-explorer/ios && RCT_NEW_ARCH_ENABLED=1 pod install && cd -
-   pnpm --filter @react-native-vector-icons/icon-explorer ios
-   ```
-
-If you are building for a different architecture than your previous build, make sure to remove the build folders first. You can run the following command to cleanup all build folders:
-
-```sh
-pnpm run clean
-```
-
-To confirm that the app is running with the new architecture, you can check the Metro logs for a message like this:
-
-```sh
-Running "IconExplorer" with {"fabric":true,"initialProps":{"concurrentRoot":true},"rootTag":1}
-```
-
-Note the `"fabric":true` and `"concurrentRoot":true` properties.
 
 Make sure your code passes all of our linting. Run the following to verify:
 
