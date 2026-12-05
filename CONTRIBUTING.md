@@ -12,14 +12,14 @@ If you would like to submit a feature request or report a bug, we encourage you 
 
 ## Submitting a Pull Request
 
-If you wish to submit a pull request for a new feature or issue, you should start by forking this repository first. This should get you setup on your local machine:
+If you wish to submit a pull request for a new feature or issue, you should start by [forking this repository](https://github.com/oblador/react-native-vector-icons/fork) first, then follow the [development workflow](#development-workflow) below to install dependencies, lint and test.
 
 ## Development workflow
 
 This project is a monorepo managed using [pnpm workspaces](https://pnpm.io/workspaces). It contains the following packages:
 
 - The library packages in `packages/common` and `packages/get-image`
-- Example apps in `packages/icon-explorer` and `packages/directory`
+- Example apps in `apps/icon-explorer` and `apps/directory`
 - Fonts in `packages/fontname` e.g. `packages/fontawesome6`
 
 To get started with the project, run `pnpm install` in the root directory to install the required dependencies for each package:
@@ -30,62 +30,33 @@ pnpm install
 
 > Since the project relies on pnpm workspaces, you cannot use [`npm`](https://github.com/npm/cli) for development.
 
-[IconExplorer](/packages/icon-explorer/) demonstrates usage of the library. You need to run it to test any changes you make.
+[IconExplorer](/apps/icon-explorer/) demonstrates usage of the library. You need to run it to test any changes you make.
 
 It is configured to use the local version of the library, so any changes you make to the library's source code will be reflected in the example app. Changes to the library's JavaScript code will be reflected in the example app without a rebuild, but native code changes will require a rebuild of the example app.
 
-If you want to use Android Studio or XCode to edit the native code, you can open the `packages/IconExplorer/android` or `packages/IconExplorer/ios` directories respectively in those editors. To edit the Objective-C or Swift files, open `packages/IconExplorer/ios/IconExplorer.xcworkspace` in XCode and find the source files at `Pods > Development Pods > @react-native-vector-icons/ant-design`.
+If you want to use Android Studio or XCode to edit the native code, you can open `apps/icon-explorer/android` or `apps/icon-explorer/ios` in those editors. To edit the Objective-C or Swift files, run `pod install` in `apps/icon-explorer/ios`, then open the generated `IconExplorer.xcworkspace` in XCode and find the source files at `Pods > Development Pods > @react-native-vector-icons/ant-design`.
 
-To edit the Java or Kotlin files, open `packages/icon-explorer/android` in Android studio and find the source files at `react-native-vector-icons` under `Android`.
+To edit the Java or Kotlin files, open `apps/icon-explorer/android` in Android Studio and find the source files at `react-native-vector-icons` under `Android`.
 
-You can use various commands from the root directory to work with the project.
+You can use various commands from the root directory to work with the project. The examples below use `pnpm --filter`, which runs a script in the icon-explorer app.
 
 To start the packager:
 
 ```sh
-pnpm run example start
+pnpm --filter @react-native-vector-icons/icon-explorer start
 ```
 
 To run the example app on Android:
 
 ```sh
-pnpm run example android
+pnpm --filter @react-native-vector-icons/icon-explorer android
 ```
 
 To run the example app on iOS:
 
 ```sh
-pnpm run example ios
+pnpm --filter @react-native-vector-icons/icon-explorer ios
 ```
-
-By default, the example is configured to build with the old architecture. To run the example with the new architecture, you can do the following:
-
-1. For Android, run:
-
-   ```sh
-   ORG_GRADLE_PROJECT_newArchEnabled=true pnpm run example android
-   ```
-
-2. For iOS, run:
-
-   ```sh
-   RCT_NEW_ARCH_ENABLED=1 pod install example/ios
-   pnpm run example ios
-   ```
-
-If you are building for a different architecture than your previous build, make sure to remove the build folders first. You can run the following command to cleanup all build folders:
-
-```sh
-pnpm run clean
-```
-
-To confirm that the app is running with the new architecture, you can check the Metro logs for a message like this:
-
-```sh
-Running "IconExplorer" with {"fabric":true,"initialProps":{"concurrentRoot":true},"rootTag":1}
-```
-
-Note the `"fabric":true` and `"concurrentRoot":true` properties.
 
 Make sure your code passes all of our linting. Run the following to verify:
 
@@ -107,33 +78,7 @@ pnpm run test
 
 ### Tests
 
-We run tests again `new` and `old` architecture against the last 3 versions of React Native automatically via CI.
-
-To run the these tests manually you should create an avd called test which is based on the Pixel 6 Pro profile. This is essential for the screenshot diffs to work
-
-```sh
-sdkmanager --install 'system-images;android-31;default;x86_64' --channel=0
-avdmanager create avd --force -n test --abi 'default/x86_64' --package 'system-images;android-31;default;x86_64' --device 'pixel_6_pro'
-```
-
-You can then run the tests
-
-```
-cd packages/icon-explorer
-pnpm run run test:android:build
-pnpm run run test:android:run
-pnpm run run test:ios:build
-pnpm run run test:ios:run
-```
-
-You can switch versions of react native before running the tests with
-
-```
-cd packages/icon-explorer
-# ./set-rn-version <arch> <version>
-./set-rn-version new 0.74
-./set-rn-version old 0.79
-```
+CI builds the icon-explorer app for Android and iOS on every change to `packages/**` (except `packages/codemod`) or `apps/icon-explorer/**`. See [`.github/workflows/tests.yaml`](.github/workflows/tests.yaml) for the exact steps.
 
 ### Commit message convention
 
@@ -142,8 +87,8 @@ We follow the [conventional commits specification](https://www.conventionalcommi
 - `fix`: bug fixes, e.g. fix crash due to deprecated method.
 - `feat`: new features, e.g. add new method to the module.
 - `refactor`: code refactor, e.g. migrate from class components to hooks.
-- `docs`: changes into documentation, e.g. add usage example for the module..
-- `test`: adding or updating tests, e.g. add integration tests using detox.
+- `docs`: changes into documentation, e.g. add usage example for the module.
+- `test`: adding or updating tests, e.g. add unit tests for a font package.
 - `chore`: tooling changes, e.g. change CI config.
 
 Our pre-commit hooks verify that your commit message matches this format when committing.
@@ -152,20 +97,21 @@ Our pre-commit hooks verify that your commit message matches this format when co
 
 We use TypeScript for type checking, Biome for linting and formatting the code, and [Jest](https://jestjs.io/) for testing.
 
-Our pre-commit hooks verify that the linter and tests pass when committing.
+The pre-commit hook runs knip and Biome (see [`lefthook.yml`](lefthook.yml)). It does not run tests, so run `pnpm run test` yourself before pushing.
 
 ### Publishing to npm
 
 We use `nx` to make it easier to publish new versions. It handles common tasks like bumping version based on semver, creating tags and releases etc.
 
-To publish new versions, use the github action [release.yml](.github/workflows/deploy.yml) which is triggered manually.
+To publish new versions, run the GitHub Action [deploy.yaml](.github/workflows/deploy.yaml) ("Publish to NPM and Website"), which is triggered manually.
 
 ### Scripts
 
 The `package.json` file contains various scripts for common tasks:
 
 - `pnpm i`: setup project by installing dependencies.
-- `pnpm run lint:typecheck`: type-check files with TypeScript.
+- `pnpm run lint`: run all lint checks below.
+- `pnpm run lint:types`: type-check files with TypeScript.
 - `pnpm run lint:biome`: lint files with Biome.
 - `pnpm run lint:knip`: lint files with knip.
 
@@ -178,12 +124,12 @@ When you're sending a pull request:
 - Prefer small pull requests focused on one change.
 - Verify that linters and tests are passing.
 - Review the documentation to make sure it looks good.
-- Follow the pull request template when opening a pull request.
+- Describe what the change does and why, and link the issue it fixes.
 - For pull requests that change the API or implementation, discuss with maintainers first by opening an issue.
 
 ### Font generation
 
-All the font packages are automatically generated using a `yeoman` generator. This is driven by a `.yo-rc.json` file in the root of each font.
+All the font packages are automatically generated using a `yeoman` generator. This is driven by a `.yo-rc.json` file in the root of each font. For a step-by-step guide to creating a font package, see [docs/CREATE_FONT_PACKAGE.md](docs/CREATE_FONT_PACKAGE.md).
 
 To make changes to common font files, edit the files in `packages/generator-react-native-vector-icons/src/app/templates/` and then at the root run:
 
@@ -197,8 +143,8 @@ pnpm generate ant-design
 
 The generator requires:
 
-- **Docker** — needed for SVG-based fonts (ant-design, entypo, evil-icons, feather) which use `fontcustom` to compile SVGs into `.ttf` files.
-- **FontAwesome Pro npm token** — needed for pro font packages. The token is read from your npm config (`//npm.fontawesome.com/:_authToken`). If not set, the generator will prompt for it.
+- **Docker** — needed for SVG-based fonts (ant-design, entypo, evil-icons, feather, ionicons, octicons) which use `fontcustom` to compile SVGs into `.ttf` files.
+- **FontAwesome Pro npm token** — needed for pro font packages. The token is read from your npm config (`//npm.fontawesome.com/:_authToken`).
 
 After changing the generator templates, rebuild the generator before running `pnpm generate`:
 
@@ -209,16 +155,16 @@ pnpm prepare
 
 ### Custom font packages
 
-Some packages (`icomoon`, `fontello`, and all `fontawesome-pro-*` variants) have `copyCustomFonts: true` in their `.yo-rc.json`. These packages do not ship font files — users must provide them in a `rnvi-fonts/<package-name>/` directory in their app.
+Some packages (`icomoon`, `fontello`, `fontawesome5-pro`, `fontawesome6-pro` and all `fontawesome-pro-*` variants) have `copyCustomFonts: true` in their `.yo-rc.json`. These packages do not ship font files — users must provide them in a `rnvi-fonts/<package-name>/` directory in their app.
 
-On iOS, the podspec copies fonts from `rnvi-fonts/` into the pod's `fonts/` directory during `pod install`. This is necessary because CocoaPods cannot resolve `s.resources` paths that traverse out of a symlinked pod directory (common in monorepos using pnpm/yarn workspaces).
+On iOS, each pro package's podspec copies the `.ttf` files from `<fontDir>/<package-name>/` into the pod's `fonts/` directory during `pod install`. `fontDir` defaults to `rnvi-fonts` and can be changed with `reactNativeVectorIcons.fontDir` in the app's `package.json`. This is necessary because CocoaPods cannot resolve `s.resources` paths that traverse out of a symlinked pod directory (common in monorepos using pnpm/yarn workspaces).
 
 ### Testing pro fonts in the icon-explorer
 
 The icon-explorer app needs FontAwesome Pro font files to test pro icon packages. These cannot be checked into git. To set them up:
 
 ```sh
-cd packages/icon-explorer
+cd apps/icon-explorer
 pnpm fetch-pro-fonts
 ```
 
