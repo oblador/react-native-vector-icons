@@ -27,7 +27,7 @@ const getFontNames = (fontDir: string) => {
     return [];
   }
 
-  return fs.readdirSync(fontDir).filter((file) => /\.(ttf|otf)$/.test(file));
+  return fs.readdirSync(fontDir).filter((file) => file.endsWith('.ttf'));
 };
 
 // SwiftPM copies a package's resources into <Package>_<Target>.bundle, not into
@@ -43,7 +43,7 @@ const getLocalFontsDir = (packageJsonFilename: string) => {
   const rootPackageJson = getPackageJson(packageJsonFilename);
   const config = rootPackageJson.reactNativeVectorIcons || {};
 
-  return `${path.dirname(packageJsonFilename)}/${config.fontDir || 'rnvi-fonts'}`;
+  return path.resolve(path.dirname(packageJsonFilename), config.fontDir || 'rnvi-fonts');
 };
 
 export const getPlistFonts = (packageJsonFilename: string) => {
@@ -55,7 +55,7 @@ export const getPlistFonts = (packageJsonFilename: string) => {
     const dir = resolveNodeModuleDir(packageJsonFilename, dependency);
     const packageJson = getPackageJson(`${dir}/package.json`);
     if (packageJson.keywords?.includes?.('react-native-vector-icons-icon')) {
-      const customFontsDir = `${getLocalFontsDir(packageJsonFilename)}/${dependency.split('/').pop()}`;
+      const customFontsDir = path.join(getLocalFontsDir(packageJsonFilename), packageJson.name.split('/').pop());
       fonts.push(...getPackagePlistFonts(`${dir}`, customFontsDir, packageJson.swiftpmConfig?.name));
     }
   });

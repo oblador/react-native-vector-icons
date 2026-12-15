@@ -15,7 +15,7 @@ const head = `(RNVI-fontawesome-pro-sharp-duotone-thin)`;
 module.exports = ({ projectRoot }) => {
   const appPkg = JSON.parse(fs.readFileSync(path.join(projectRoot, 'package.json'), 'utf8'));
   const fontDirName = appPkg.reactNativeVectorIcons?.fontDir || 'rnvi-fonts';
-  const source = path.join(projectRoot, fontDirName, 'fontawesome-pro-sharp-duotone-thin');
+  const source = path.resolve(projectRoot, fontDirName, 'fontawesome-pro-sharp-duotone-thin');
   if (!fs.existsSync(source)) {
     throw new Error(`${head} Custom fonts directory not found: ${source}`);
   }
@@ -28,7 +28,7 @@ module.exports = ({ projectRoot }) => {
   const destination = path.join(__dirname, 'fonts');
   fs.mkdirSync(destination, { recursive: true });
   for (const stale of fs.readdirSync(destination).filter((font) => !fonts.includes(font))) {
-    fs.rmSync(path.join(destination, stale), { force: true });
+    fs.rmSync(path.join(destination, stale), { recursive: true, force: true });
   }
   for (const font of fonts) {
     const from = fs.readFileSync(path.join(source, font));
