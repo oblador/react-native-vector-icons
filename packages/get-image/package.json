@@ -27,6 +27,7 @@
     "ios",
     "cpp",
     "*.podspec",
+    "Package.swift",
     "react-native.config.js",
     "!ios/generated",
     "!android/generated",
@@ -120,6 +121,9 @@
         }
       ]
     ]
+  },
+  "swiftpmConfig": {
+    "name": "RNVectorIconsGetImage"
   },
   "codegenConfig": {
     "name": "RNVectorIconsSpec",

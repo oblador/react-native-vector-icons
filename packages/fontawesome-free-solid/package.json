@@ -30,6 +30,7 @@
     "cpp",
     "app.plugin.js",
     "*.podspec",
+    "Package.swift",
     "!ios/build",
     "!android/build",
     "!android/gradle",
@@ -125,6 +126,9 @@
         }
       ]
     ]
+  },
+  "swiftpmConfig": {
+    "name": "RNVectorIconsFontAwesomeFreeSolid"
   },
   "create-react-native-library": {
     "type": "library",

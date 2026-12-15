@@ -28,6 +28,9 @@
     "cpp",
     "app.plugin.js",
     "*.podspec",
+<% if (!copyCustomFonts) { -%>
+    "Package.swift",
+<% } -%>
     "!ios/build",
     "!android/build",
     "!android/gradle",
@@ -123,6 +126,11 @@
       ]
     ]
   },
+<% if (!copyCustomFonts) { -%>
+  "swiftpmConfig": {
+    "name": "RNVectorIcons<%= className %>"
+  },
+<% } -%>
   "create-react-native-library": {
     "type": "library",
     "version": "0.41.2"

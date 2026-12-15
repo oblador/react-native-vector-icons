@@ -42,6 +42,12 @@ cd ios && pod install
 
 4. Rebuild your app
 
+### iOS with Swift Package Manager
+
+React Native 0.89 and later can link native modules with Swift Package Manager (`npx react-native spm`). The icon packages and `@react-native-vector-icons/get-image` ship a `Package.swift`, so no extra steps are needed. The packages register their fonts at app start, so `UIAppFonts` entries are not required.
+
+The packages that use your own font files (`fontello`, `icomoon` and the Font Awesome Pro packages) do not support Swift Package Manager yet. If one of them is installed, `npx react-native spm` fails for the whole app. Use CocoaPods for apps that use them.
+
 ### macOS
 
 This needs more work, see details in [#1624](https://github.com/oblador/react-native-vector-icons/issues/1624)

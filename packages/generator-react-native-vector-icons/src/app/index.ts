@@ -142,6 +142,11 @@ export default class extends Generator<Data, Arguments> {
 
     files.push(['font.podspec', `react-native-vector-icons-${data.packageName}.podspec`]);
 
+    if (!data.copyCustomFonts) {
+      files.push('Package.swift');
+      files.push('ios/RNVIFontRegistration.m');
+    }
+
     if (data.customSrc === true) {
       // Do nothing
     } else if (data.customSrc) {
