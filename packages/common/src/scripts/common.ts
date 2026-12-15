@@ -22,12 +22,14 @@ const getPackageJson = (filename: string) => {
   return packageJson;
 };
 
-const getFontNames = (fontDir: string, pattern = /\.(ttf|otf)$/i) => {
+const getFontNames = (fontDir: string, pattern = /\.(ttf|otf|ttc|otc)$/i) => {
   if (!fs.existsSync(fontDir)) {
     return [];
   }
 
-  return fs.readdirSync(fontDir).filter((file) => pattern.test(file));
+  return fs
+    .readdirSync(fontDir)
+    .filter((file) => pattern.test(file) && fs.statSync(path.join(fontDir, file), { throwIfNoEntry: false })?.isFile());
 };
 
 // SwiftPM copies a package's resources into <Package>_<Target>.bundle, not into
@@ -57,11 +59,17 @@ const getLocalFontsDir = (packageJsonFilename: string) => {
 
 export const getPlistFonts = (packageJsonFilename: string) => {
   const rootPackageJson = getPackageJson(packageJsonFilename);
-  const dependencies = Object.keys(rootPackageJson.dependencies || {});
+  // React Native autolinks all three dependency types.
+  const dependencies = new Set(
+    ['dependencies', 'devDependencies', 'peerDependencies'].flatMap((key) => Object.keys(rootPackageJson[key] || {})),
+  );
 
   const fonts: string[] = [];
   dependencies.forEach((dependency) => {
     const dir = resolveNodeModuleDir(packageJsonFilename, dependency);
+    if (!dir) {
+      return;
+    }
     const packageJson = getPackageJson(`${dir}/package.json`);
     if (packageJson.keywords?.includes?.('react-native-vector-icons-icon')) {
       const customFontsDir = path.join(getLocalFontsDir(packageJsonFilename), packageJson.name.split('/').pop());

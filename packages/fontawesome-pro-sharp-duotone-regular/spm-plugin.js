@@ -53,15 +53,19 @@ const writeIfChanged = (file, content) => {
   }
 };
 
+const isFile = (file) => fs.statSync(file, { throwIfNoEntry: false })?.isFile() ?? false;
+
 module.exports = ({ appRoot, projectRoot }) => {
   const appPkg = JSON.parse(fs.readFileSync(path.join(projectRoot, 'package.json'), 'utf8'));
   const fontDirName = appPkg.reactNativeVectorIcons?.fontDir || 'rnvi-fonts';
   const fontsSource = path.resolve(projectRoot, fontDirName, 'fontawesome-pro-sharp-duotone-regular');
-  if (!fs.existsSync(fontsSource)) {
+  if (!fs.statSync(fontsSource, { throwIfNoEntry: false })?.isDirectory()) {
     throw new Error(`${head} Custom fonts directory not found: ${fontsSource}`);
   }
 
-  const fonts = fs.readdirSync(fontsSource).filter((font) => /\.ttf$/i.test(font));
+  const fonts = fs
+    .readdirSync(fontsSource)
+    .filter((font) => /\.ttf$/i.test(font) && isFile(path.join(fontsSource, font)));
   if (fonts.length === 0) {
     throw new Error(`${head} No .ttf files found in ${fontsSource}`);
   }
@@ -73,16 +77,20 @@ module.exports = ({ appRoot, projectRoot }) => {
   writeIfChanged(path.join(packageDir, 'Package.swift'), manifest);
   writeIfChanged(path.join(packageDir, 'ios', 'SwiftPM.c'), source);
 
-  for (const stale of fs.readdirSync(fontsDir).filter((font) => !fonts.includes(font))) {
-    fs.rmSync(path.join(fontsDir, stale), { recursive: true, force: true });
+  for (const entry of fs.readdirSync(fontsDir, { withFileTypes: true })) {
+    if (!entry.isFile() || !fonts.includes(entry.name)) {
+      fs.rmSync(path.join(fontsDir, entry.name), { recursive: true, force: true });
+    }
   }
-  for (const font of fonts) {
-    writeIfChanged(path.join(fontsDir, font), fs.readFileSync(path.join(fontsSource, font)));
-  }
+  const fontFiles = fonts.map((font) => path.join(fontsSource, font));
+  fonts.forEach((font, i) => {
+    writeIfChanged(path.join(fontsDir, font), fs.readFileSync(fontFiles[i]));
+  });
 
   return {
     packageDependencies: [{ name, path: packageDir }],
     productDependencies: [{ name, package: name }],
-    watchPaths: [fontsSource],
+    // RN watches with `find -newer`, which does not follow symlinks.
+    watchPaths: [fontsSource, ...fontFiles].map((file) => fs.realpathSync(file)),
   };
 };
