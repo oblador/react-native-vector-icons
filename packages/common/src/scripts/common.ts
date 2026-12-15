@@ -30,7 +30,7 @@ const isFile = (file: string) => {
   }
 };
 
-const getFontNames = (fontDir: string, pattern = /^[^.].*\.(ttf|otf|ttc|otc)$/i) => {
+const getFontNames = (fontDir: string, pattern = /^[^.].*\.(ttf|otf|ttc|otc)$/is) => {
   if (!fs.existsSync(fontDir)) {
     return [];
   }
@@ -50,7 +50,7 @@ const getPackagePlistFonts = (
 ) => {
   const swiftpmName = packageJson.swiftpmConfig?.name;
   const fonts = packageJson.swiftpmConfig?.autolinkingPlugin
-    ? getFontNames(path.join(localFontsDir, `${packageJson.name?.split('/').pop()}`), /^[^.].*\.ttf$/i)
+    ? getFontNames(path.join(localFontsDir, `${packageJson.name?.split('/').pop()}`), /^[^.].*\.ttf$/is)
     : getFontNames(`${packageDir}/fonts`);
 
   return fonts.flatMap((font) => (swiftpmName ? [font, `${swiftpmName}_${swiftpmName}.bundle/fonts/${font}`] : [font]));
@@ -58,9 +58,12 @@ const getPackagePlistFonts = (
 
 const getLocalFontsDir = (packageJsonFilename: string) => {
   const rootPackageJson = getPackageJson(packageJsonFilename);
-  const config = rootPackageJson.reactNativeVectorIcons || {};
+  const fontDir = rootPackageJson.reactNativeVectorIcons?.fontDir;
 
-  return path.resolve(path.dirname(packageJsonFilename), config.fontDir || 'rnvi-fonts');
+  return path.resolve(
+    path.dirname(packageJsonFilename),
+    typeof fontDir === 'string' && fontDir ? fontDir : 'rnvi-fonts',
+  );
 };
 
 export const getPlistFonts = (packageJsonFilename: string) => {

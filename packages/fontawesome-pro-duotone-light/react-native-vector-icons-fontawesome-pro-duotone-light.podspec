@@ -17,14 +17,16 @@ raise "#{head} Could not find package.json in any parent of #{Pod::Config.instan
 
 # Read fontDir config from the app's package.json (default: "rnvi-fonts")
 app_pkg = JSON.parse(project_root.join('package.json').read)
-font_dir_name = app_pkg.dig('reactNativeVectorIcons', 'fontDir') || 'rnvi-fonts'
+config = app_pkg['reactNativeVectorIcons']
+font_dir_name = config.is_a?(Hash) ? config['fontDir'] : nil
+font_dir_name = 'rnvi-fonts' unless font_dir_name.is_a?(String) && !font_dir_name.empty?
 
 # Copy custom fonts into the pod's fonts/ dir so s.resources can pick them up.
 # s.resources with paths outside the pod tree don't work reliably through symlinks.
 custom_fonts_src = project_root / font_dir_name / 'fontawesome-pro-duotone-light'
 raise "#{head} Custom fonts directory not found: #{custom_fonts_src}" unless custom_fonts_src.directory?
 
-fonts = custom_fonts_src.children.select { |f| f.basename.to_s.match?(/\A[^.].*\.ttf\z/i) && f.file? }
+fonts = custom_fonts_src.children.select { |f| f.basename.to_s.match?(/\A[^.].*\.ttf\z/im) && f.file? }
 raise "#{head} No .ttf files found in #{custom_fonts_src}" if fonts.empty?
 
 fonts_dest = Pathname.new(__dir__) / 'fonts'

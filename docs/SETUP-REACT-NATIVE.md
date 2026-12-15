@@ -18,7 +18,7 @@
 npx rnvi-update-plist package.json ios/AppName/Info.plist
 ```
 
-2. Open `ios/Info.plist` and verify that the property called **Fonts provided by application** (or **UIAppFonts** if opening the file in a text editor) is present and contains the expected entries. For example:
+2. Open `ios/AppName/Info.plist` and verify that the property called **Fonts provided by application** (or **UIAppFonts** if opening the file in a text editor) is present and contains the expected entries. For example:
 
 <details>
 <summary>List of all available fonts that could be present in Info.plist</summary>
@@ -26,10 +26,10 @@ npx rnvi-update-plist package.json ios/AppName/Info.plist
 ```xml
     <key>UIAppFonts</key>
     <array>
-      <string>FontAwesome6_Brands.ttf</string>
-      <string>FontAwesome6_Regular.ttf</string>
       <string>FontAwesome6_Solid.ttf</string>
+      <string>RNVectorIconsFontAwesome6_RNVectorIconsFontAwesome6.bundle/fonts/FontAwesome6_Solid.ttf</string>
       <string>Octicons.ttf</string>
+      <string>RNVectorIconsOcticons_RNVectorIconsOcticons.bundle/fonts/Octicons.ttf</string>
     </array>
 ```
 </details>
