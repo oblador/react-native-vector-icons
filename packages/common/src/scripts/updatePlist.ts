@@ -49,7 +49,7 @@ plistFonts.forEach((font) => {
 // Update Info.plist if there were changes
 if (hasChanges) {
   infoPlist.UIAppFonts = Array.from(plistFonts);
-  const updatedInfoPlistContent = plist.build(infoPlist).replace(/^ {2}/gm, '').replace(/ {2}/gm, '\t');
+  const updatedInfoPlistContent = plist.build(infoPlist, { indent: '\t', offset: -1 });
 
   fs.writeFileSync(infoPlistFilename, updatedInfoPlistContent, 'utf8');
 }

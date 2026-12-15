@@ -47,13 +47,30 @@ const source = `// NOTE:This file was generated from packages/generator-react-na
 // SwiftPM fails to link a target without source files. The fonts are resources.
 `;
 
+// The staged package is ours: replace symlinks, hard links and folders instead of writing through them.
 const writeIfChanged = (file, content) => {
-  if (!fs.existsSync(file) || !Buffer.from(content).equals(fs.readFileSync(file))) {
-    fs.writeFileSync(file, content);
+  const stat = fs.lstatSync(file, { throwIfNoEntry: false });
+  if (stat?.isFile() && stat.nlink === 1 && Buffer.from(content).equals(fs.readFileSync(file))) {
+    return;
   }
+  fs.rmSync(file, { recursive: true, force: true });
+  fs.writeFileSync(file, content);
 };
 
-const isFile = (file) => fs.statSync(file, { throwIfNoEntry: false })?.isFile() ?? false;
+const makeDir = (dir) => {
+  if (!fs.lstatSync(dir, { throwIfNoEntry: false })?.isDirectory()) {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+  fs.mkdirSync(dir, { recursive: true });
+};
+
+const isFont = (dir, file) => {
+  try {
+    return /^[^.].*\.ttf$/i.test(file) && fs.statSync(path.join(dir, file)).isFile();
+  } catch {
+    return false;
+  }
+};
 
 module.exports = ({ appRoot, projectRoot }) => {
   const appPkg = JSON.parse(fs.readFileSync(path.join(projectRoot, 'package.json'), 'utf8'));
@@ -63,17 +80,16 @@ module.exports = ({ appRoot, projectRoot }) => {
     throw new Error(`${head} Custom fonts directory not found: ${fontsSource}`);
   }
 
-  const fonts = fs
-    .readdirSync(fontsSource)
-    .filter((font) => /\.ttf$/i.test(font) && isFile(path.join(fontsSource, font)));
+  const fonts = fs.readdirSync(fontsSource).filter((font) => isFont(fontsSource, font));
   if (fonts.length === 0) {
     throw new Error(`${head} No .ttf files found in ${fontsSource}`);
   }
 
   const packageDir = path.join(appRoot, 'build', 'react-native-vector-icons', name);
   const fontsDir = path.join(packageDir, 'fonts');
-  fs.mkdirSync(fontsDir, { recursive: true });
-  fs.mkdirSync(path.join(packageDir, 'ios'), { recursive: true });
+  for (const dir of [packageDir, fontsDir, path.join(packageDir, 'ios')]) {
+    makeDir(dir);
+  }
   writeIfChanged(path.join(packageDir, 'Package.swift'), manifest);
   writeIfChanged(path.join(packageDir, 'ios', 'SwiftPM.c'), source);
 
@@ -90,7 +106,14 @@ module.exports = ({ appRoot, projectRoot }) => {
   return {
     packageDependencies: [{ name, path: packageDir }],
     productDependencies: [{ name, package: name }],
-    // RN watches with `find -newer`, which does not follow symlinks.
-    watchPaths: [fontsSource, ...fontFiles].map((file) => fs.realpathSync(file)),
+    // RN watches with `find -newer`, which does not follow symlinks. Watch the links and their targets.
+    watchPaths: [
+      ...new Set(
+        [fontsSource, ...fontFiles.map((file) => path.dirname(fs.realpathSync(file)))].flatMap((file) => [
+          file,
+          fs.realpathSync(file),
+        ]),
+      ),
+    ],
   };
 };

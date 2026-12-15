@@ -22,14 +22,20 @@ const getPackageJson = (filename: string) => {
   return packageJson;
 };
 
-const getFontNames = (fontDir: string, pattern = /\.(ttf|otf|ttc|otc)$/i) => {
+const isFile = (file: string) => {
+  try {
+    return fs.statSync(file).isFile();
+  } catch {
+    return false;
+  }
+};
+
+const getFontNames = (fontDir: string, pattern = /^[^.].*\.(ttf|otf|ttc|otc)$/i) => {
   if (!fs.existsSync(fontDir)) {
     return [];
   }
 
-  return fs
-    .readdirSync(fontDir)
-    .filter((file) => pattern.test(file) && fs.statSync(path.join(fontDir, file), { throwIfNoEntry: false })?.isFile());
+  return fs.readdirSync(fontDir).filter((file) => pattern.test(file) && isFile(path.join(fontDir, file)));
 };
 
 // SwiftPM copies a package's resources into <Package>_<Target>.bundle, not into
@@ -39,12 +45,12 @@ const getFontNames = (fontDir: string, pattern = /\.(ttf|otf|ttc|otc)$/i) => {
 // podspec and spm-plugin.js do. Their own fonts/ folder can hold an older copy.
 const getPackagePlistFonts = (
   packageDir: string,
-  packageJson: { swiftpmConfig?: { name?: string; autolinkingPlugin?: string } },
-  customFontsDir: string,
+  packageJson: { name?: string; swiftpmConfig?: { name?: string; autolinkingPlugin?: string } },
+  localFontsDir: string,
 ) => {
   const swiftpmName = packageJson.swiftpmConfig?.name;
   const fonts = packageJson.swiftpmConfig?.autolinkingPlugin
-    ? getFontNames(customFontsDir, /\.ttf$/i)
+    ? getFontNames(path.join(localFontsDir, `${packageJson.name?.split('/').pop()}`), /^[^.].*\.ttf$/i)
     : getFontNames(`${packageDir}/fonts`);
 
   return fonts.flatMap((font) => (swiftpmName ? [font, `${swiftpmName}_${swiftpmName}.bundle/fonts/${font}`] : [font]));
@@ -67,13 +73,12 @@ export const getPlistFonts = (packageJsonFilename: string) => {
   const fonts: string[] = [];
   dependencies.forEach((dependency) => {
     const dir = resolveNodeModuleDir(packageJsonFilename, dependency);
-    if (!dir) {
+    if (!dir || !fs.existsSync(`${dir}/package.json`)) {
       return;
     }
     const packageJson = getPackageJson(`${dir}/package.json`);
     if (packageJson.keywords?.includes?.('react-native-vector-icons-icon')) {
-      const customFontsDir = path.join(getLocalFontsDir(packageJsonFilename), packageJson.name.split('/').pop());
-      fonts.push(...getPackagePlistFonts(`${dir}`, packageJson, customFontsDir));
+      fonts.push(...getPackagePlistFonts(dir, packageJson, getLocalFontsDir(packageJsonFilename)));
     }
   });
   fonts.push(...getFontNames(getLocalFontsDir(packageJsonFilename)));
