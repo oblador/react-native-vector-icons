@@ -59,7 +59,7 @@ npx rnvi-update-plist package.json ios/AppName/Info.plist
 
 The command adds both entries for each font. iOS skips an entry if its file does not exist, so the same `Info.plist` works with CocoaPods and Swift Package Manager.
 
-2. Link the packages. Run `npx react-native spm add` for a new setup, or `npx react-native spm add --deintegrate` to move from CocoaPods. Run `npx react-native spm update` after you add or remove a package.
+2. Link the packages. Run `npx react-native spm add` for a new setup, or `npx react-native spm add --deintegrate` to move from CocoaPods. Run `npx react-native spm update` after you add or remove a package. With Swift Package Manager, open and build `ios/AppName.xcodeproj`, not the `.xcworkspace`.
 
 3. If you use a package with your own font files (`fontello`, `icomoon` or a Font Awesome Pro package), run these commands each time you change the fonts in `rnvi-fonts/`:
 
@@ -68,7 +68,7 @@ npx rnvi-update-plist package.json ios/AppName/Info.plist
 npx react-native spm update
 ```
 
-The second command copies the fonts into a Swift package in `ios/build/react-native-vector-icons/`, as `pod install` copies them for CocoaPods. When you remove a font, also remove its two entries from `Info.plist`. `rnvi-update-plist` lists them as `Extra`.
+The second command copies the fonts into a Swift package in `ios/build/react-native-vector-icons/`, as `pod install` copies them for CocoaPods. When you remove a font, also remove its two entries from `Info.plist`. `rnvi-update-plist` lists them as `Extra`. If you build without `spm update`, the build updates the Swift package, but the app gets the new fonts only from the next build.
 
 4. Rebuild your app
 
