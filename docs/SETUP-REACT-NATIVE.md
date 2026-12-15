@@ -55,7 +55,14 @@ React Native 0.89 and later can link native modules with Swift Package Manager (
 
 The command adds both entries for each font. iOS skips an entry if its file does not exist, so the same `Info.plist` works with CocoaPods and Swift Package Manager.
 
-2. If you use a package with your own font files (`fontello`, `icomoon` or a Font Awesome Pro package), run `npx react-native spm update` each time you change the fonts in `rnvi-fonts/`. This copies the fonts into a Swift package in `ios/build/react-native-vector-icons/`, as `pod install` copies them for CocoaPods.
+2. If you use a package with your own font files (`fontello`, `icomoon` or a Font Awesome Pro package), run these commands each time you change the fonts in `rnvi-fonts/`:
+
+```sh
+npx rnvi-update-plist package.json ios/AppName/Info.plist
+npx react-native spm update
+```
+
+The second command copies the fonts into a Swift package in `ios/build/react-native-vector-icons/`, as `pod install` copies them for CocoaPods.
 
 3. Rebuild your app
 
