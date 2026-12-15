@@ -27,15 +27,16 @@ const getFontNames = (fontDir: string) => {
     return [];
   }
 
-  return fs.readdirSync(fontDir).filter((file) => file.endsWith('.ttf'));
+  return fs.readdirSync(fontDir).filter((file) => /\.(ttf|otf)$/i.test(file));
 };
 
 // SwiftPM copies a package's resources into <Package>_<Target>.bundle, not into
 // the main bundle. Listing both paths makes one Info.plist work with CocoaPods
 // and SwiftPM. iOS skips UIAppFonts entries whose file does not exist.
-// Custom font packages copy their fonts from <fontDir>/<package name> at build time.
+// Custom font packages copy <fontDir>/<package name> at build time. Their own fonts/
+// folder can hold an older copy, so the source folder wins when it exists.
 const getPackagePlistFonts = (packageDir: string, customFontsDir: string, swiftpmName?: string) =>
-  [...new Set([...getFontNames(`${packageDir}/fonts`), ...getFontNames(customFontsDir)])].flatMap((font) =>
+  getFontNames(fs.existsSync(customFontsDir) ? customFontsDir : `${packageDir}/fonts`).flatMap((font) =>
     swiftpmName ? [font, `${swiftpmName}_${swiftpmName}.bundle/fonts/${font}`] : [font],
   );
 

@@ -28,9 +28,10 @@
     "cpp",
     "app.plugin.js",
     "*.podspec",
-    "Package.swift",
 <% if (copyCustomFonts) { -%>
     "spm-plugin.js",
+<% } else { -%>
+    "Package.swift",
 <% } -%>
     "!ios/build",
     "!android/build",
