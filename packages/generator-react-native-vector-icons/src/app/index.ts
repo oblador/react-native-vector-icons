@@ -142,9 +142,10 @@ export default class extends Generator<Data, Arguments> {
 
     files.push(['font.podspec', `react-native-vector-icons-${data.packageName}.podspec`]);
 
-    if (!data.copyCustomFonts) {
-      files.push('Package.swift');
-      files.push('ios/SwiftPM.c');
+    files.push('Package.swift');
+    files.push('ios/SwiftPM.c');
+    if (data.copyCustomFonts) {
+      files.push('spm-plugin.js');
     }
 
     if (data.customSrc === true) {

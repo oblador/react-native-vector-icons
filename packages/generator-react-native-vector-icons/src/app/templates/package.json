@@ -28,8 +28,9 @@
     "cpp",
     "app.plugin.js",
     "*.podspec",
-<% if (!copyCustomFonts) { -%>
     "Package.swift",
+<% if (copyCustomFonts) { -%>
+    "spm-plugin.js",
 <% } -%>
     "!ios/build",
     "!android/build",
@@ -126,11 +127,14 @@
       ]
     ]
   },
-<% if (!copyCustomFonts) { -%>
   "swiftpmConfig": {
+<% if (copyCustomFonts) { -%>
+    "name": "RNVectorIcons<%= className %>",
+    "autolinkingPlugin": "./spm-plugin.js"
+<% } else { -%>
     "name": "RNVectorIcons<%= className %>"
-  },
 <% } -%>
+  },
   "create-react-native-library": {
     "type": "library",
     "version": "0.41.2"

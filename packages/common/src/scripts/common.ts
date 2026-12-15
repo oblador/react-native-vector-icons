@@ -27,14 +27,15 @@ const getFontNames = (fontDir: string) => {
     return [];
   }
 
-  return fs.readdirSync(fontDir);
+  return fs.readdirSync(fontDir).filter((file) => /\.(ttf|otf)$/.test(file));
 };
 
 // SwiftPM copies a package's resources into <Package>_<Target>.bundle, not into
 // the main bundle. Listing both paths makes one Info.plist work with CocoaPods
 // and SwiftPM. iOS skips UIAppFonts entries whose file does not exist.
-const getPackagePlistFonts = (packageDir: string, swiftpmName?: string) =>
-  getFontNames(`${packageDir}/fonts`).flatMap((font) =>
+// Custom font packages copy their fonts from <fontDir>/<package name> at build time.
+const getPackagePlistFonts = (packageDir: string, customFontsDir: string, swiftpmName?: string) =>
+  [...new Set([...getFontNames(`${packageDir}/fonts`), ...getFontNames(customFontsDir)])].flatMap((font) =>
     swiftpmName ? [font, `${swiftpmName}_${swiftpmName}.bundle/fonts/${font}`] : [font],
   );
 
@@ -54,7 +55,8 @@ export const getPlistFonts = (packageJsonFilename: string) => {
     const dir = resolveNodeModuleDir(packageJsonFilename, dependency);
     const packageJson = getPackageJson(`${dir}/package.json`);
     if (packageJson.keywords?.includes?.('react-native-vector-icons-icon')) {
-      fonts.push(...getPackagePlistFonts(`${dir}`, packageJson.swiftpmConfig?.name));
+      const customFontsDir = `${getLocalFontsDir(packageJsonFilename)}/${dependency.split('/').pop()}`;
+      fonts.push(...getPackagePlistFonts(`${dir}`, customFontsDir, packageJson.swiftpmConfig?.name));
     }
   });
   fonts.push(...getFontNames(getLocalFontsDir(packageJsonFilename)));

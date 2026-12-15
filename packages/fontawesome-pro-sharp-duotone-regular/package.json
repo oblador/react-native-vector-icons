@@ -29,6 +29,8 @@
     "cpp",
     "app.plugin.js",
     "*.podspec",
+    "Package.swift",
+    "spm-plugin.js",
     "!ios/build",
     "!android/build",
     "!android/gradle",
@@ -123,6 +125,10 @@
         }
       ]
     ]
+  },
+  "swiftpmConfig": {
+    "name": "RNVectorIconsFontAwesomeProSharpDuotoneRegular",
+    "autolinkingPlugin": "./spm-plugin.js"
   },
   "create-react-native-library": {
     "type": "library",
