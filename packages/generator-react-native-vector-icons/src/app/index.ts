@@ -144,7 +144,7 @@ export default class extends Generator<Data, Arguments> {
 
     if (!data.copyCustomFonts) {
       files.push('Package.swift');
-      files.push('ios/RNVIFontRegistration.m');
+      files.push('ios/SwiftPM.c');
     }
 
     if (data.customSrc === true) {

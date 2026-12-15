@@ -44,7 +44,7 @@ cd ios && pod install
 
 ### iOS with Swift Package Manager
 
-React Native 0.89 and later can link native modules with Swift Package Manager (`npx react-native spm`). The icon packages and `@react-native-vector-icons/get-image` ship a `Package.swift`, so no extra steps are needed. The packages register their fonts at app start, so `UIAppFonts` entries are not required.
+React Native 0.89 and later can link native modules with Swift Package Manager (`npx react-native spm`). The icon packages and `@react-native-vector-icons/get-image` ship a `Package.swift`. Run `npx rnvi-update-plist` as in step 1 above. With Swift Package Manager, the fonts are in a resource bundle such as `RNVectorIconsFontAwesome6_RNVectorIconsFontAwesome6.bundle`, so the command adds a second `UIAppFonts` entry with that path for each font. The same `Info.plist` works with CocoaPods and Swift Package Manager.
 
 The packages that use your own font files (`fontello`, `icomoon` and the Font Awesome Pro packages) do not support Swift Package Manager yet. If one of them is installed, `npx react-native spm` fails for the whole app. Use CocoaPods for apps that use them.
 

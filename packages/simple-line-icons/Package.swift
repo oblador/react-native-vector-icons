@@ -5,8 +5,8 @@
 import PackageDescription
 
 // Swift Package Manager support for React Native's SwiftPM autolinking.
-// SwiftPM copies fonts/ into a resource bundle, not the main app bundle, so
-// UIAppFonts cannot find them. ios/RNVIFontRegistration.m registers them.
+// SwiftPM copies fonts/ into RNVectorIconsSimpleLineIcons_RNVectorIconsSimpleLineIcons.bundle.
+// rnvi-update-plist adds those paths to UIAppFonts.
 let package = Package(
     name: "RNVectorIconsSimpleLineIcons",
     platforms: [.iOS(.v15)],
@@ -19,8 +19,7 @@ let package = Package(
             path: ".",
             sources: ["ios"],
             resources: [.copy("fonts")],
-            publicHeadersPath: "ios",
-            linkerSettings: [.linkedFramework("CoreText")]
+            publicHeadersPath: "ios"
         ),
     ]
 )

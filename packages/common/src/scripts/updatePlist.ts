@@ -1,14 +1,11 @@
 #!/usr/bin/env node
 
 import fs from 'node:fs';
-import * as path from 'node:path';
 
 import pc from 'picocolors';
 import * as plist from 'plist';
 
-import { getFontPaths } from './common';
-
-const getFontName = (fontPath: string) => path.basename(fontPath);
+import { getPlistFonts } from './common';
 
 const packageJsonFilename = process.argv[2];
 if (!packageJsonFilename) {
@@ -20,14 +17,14 @@ if (!infoPlistFilename) {
   throw new Error('Need the path to the Info.plist as the second argument');
 }
 
-const fonts = getFontPaths(packageJsonFilename);
-console.log(`Found ${fonts.length} fonts`);
+const fonts = getPlistFonts(packageJsonFilename);
+console.log(`Found ${fonts.length} font entries`);
 
 const infoPlistContent = fs.readFileSync(infoPlistFilename, 'utf8');
 const infoPlist = plist.parse(infoPlistContent) as Record<string, string[]>;
 
 const plistFonts = new Set(infoPlist.UIAppFonts || []);
-const providedFonts = new Set(fonts.map(getFontName));
+const providedFonts = new Set(fonts);
 
 let hasChanges = false;
 
