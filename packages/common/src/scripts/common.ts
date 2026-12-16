@@ -70,7 +70,10 @@ const getLocalFontsDir = (packageJsonFilename: string) => {
 
 export const getPlistFonts = (packageJsonPath: string) => {
   // Resolve links first, so `..` in fontDir and in the path agree with the file system.
-  const packageJsonFilename = path.join(fs.realpathSync(path.dirname(packageJsonPath)), path.basename(packageJsonPath));
+  const packageJsonFilename = path.join(
+    fs.realpathSync.native(path.dirname(packageJsonPath)),
+    path.basename(packageJsonPath),
+  );
   const rootPackageJson = getPackageJson(packageJsonFilename);
   // React Native autolinks all three dependency types.
   const dependencies = new Set(
