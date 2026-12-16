@@ -45,6 +45,8 @@ export type IconComponent<GM extends GlyphMap> = React.FC<
 export type CreateIconSetOptions = {
   postScriptName: string;
   fontFileName: string;
+  /** The font's family name, which Windows looks fonts up by. Defaults to `postScriptName`. */
+  fontFamily?: string;
   fontSource?: FontSource;
   fontStyle?: TextProps['style'];
 };
@@ -75,9 +77,15 @@ export function createIconSet<GM extends GlyphMap>(
       : postScriptNameOrOptions;
 
   const fontBasename = fontFileName ? fontFileName.replace(/\.(otf|ttf)$/, '') : postScriptName;
+  const fontFamily =
+    (typeof postScriptNameOrOptions === 'object' && postScriptNameOrOptions.fontFamily) || postScriptName;
+
+  // On the new architecture, react-native-windows asks DirectWrite for the family among the fonts
+  // registered with Windows; an `/Assets/<file>#<family>` path matches nothing there.
+  const isNewArchitecture = (globalThis as { nativeFabricUIManager?: unknown }).nativeFabricUIManager != null;
 
   const fontReference = Platform.select({
-    windows: `/Assets/${fontFileName}#${postScriptName}`,
+    windows: isNewArchitecture ? fontFamily : `/Assets/${fontFileName}#${fontFamily}`,
     android: fontBasename,
     default: postScriptName,
   });

@@ -184,6 +184,7 @@ returns your own custom font based on the `glyphMap` where the key is the icon
 name and the value is either a UTF-8 character or its character code.
 `postScriptName` is the name of the postscript font. Open the font in <https://fontdrop.info/>,
 Font Book.app or similar to learn the name. Also pass the `fontFileName` argument for Android support.
+Windows looks fonts up by family name: pass `fontFamily` if it differs from the PostScript name.
 
 ```js
 import { createIconSet } from "@react-native-vector-icons/common";
@@ -193,6 +194,7 @@ const glyphMap = { "icon-name": 1234, test: "∆" };
 const Icon = createIconSet(glyphMap, {
   postScriptName: "FontName",
   fontFileName: "font-name.ttf",
+  fontFamily: "Font Name", // optional, the family name if it isn't the PostScript name. Used on Windows.
   fontSource: require("../fonts/font-name.ttf"), // optional, required for dynamic loading. Can also be a local file uri.
 });
 ```
