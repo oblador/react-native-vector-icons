@@ -138,7 +138,18 @@ export function createIconSet<GM extends GlyphMap>(
       color,
     };
 
+    // A glyph means nothing read aloud, and a parent with no label of its own (a button, say) is named
+    // after its children's text, so an icon that isn't labelled is hidden from screen readers.
+    const isDecorative =
+      children == null &&
+      !props.accessible &&
+      props.accessibilityLabel == null &&
+      props['aria-label'] == null &&
+      props.accessibilityElementsHidden == null &&
+      props.importantForAccessibility == null;
+
     const newProps: TextProps = {
+      ...(isDecorative && { 'aria-hidden': true }),
       ...props,
       style: [styleDefaults, style, styleOverrides, fontStyle],
       allowFontScaling,
