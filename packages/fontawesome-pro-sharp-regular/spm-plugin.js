@@ -66,6 +66,9 @@ const contains = (dir, file) => {
 // on file systems that ignore case.
 const canonical = (file) => {
   try {
+    if (!fs.lstatSync(file).isSymbolicLink()) {
+      return fs.realpathSync.native(file);
+    }
     return path.join(fs.realpathSync.native(path.dirname(file)), path.basename(file));
   } catch {
     return file;
@@ -207,8 +210,8 @@ module.exports = ({ appRoot, projectRoot, outputDir }) => {
       .flatMap((chain) => chain.slice(0, -1).map(path.dirname)),
   ].filter((file) => !file.includes('\n') && watchable(file) && !holdsRoot(file));
 
-  // RN writes this path into a Package.swift string without escaping. A path relative
-  // to that manifest holds only folder names that this plugin chooses.
+  // RN writes this path into a Package.swift string without escaping. With the default
+  // outputDir, a path relative to that manifest holds only folder names that this plugin chooses.
   const packagePath = outputDir ? path.relative(outputDir, packageDir).split(path.sep).join('/') : packageDir;
 
   return {
