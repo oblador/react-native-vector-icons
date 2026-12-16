@@ -33,6 +33,16 @@ const contains = (dir, file) => {
   return !path.isAbsolute(relative) && relative !== '..' && !relative.startsWith(`..${path.sep}`);
 };
 
+// The path as stored on disk (case and links resolved), so `contains` also works
+// on file systems that ignore case.
+const canonical = (file) => {
+  try {
+    return path.join(fs.realpathSync.native(path.dirname(file)), path.basename(file));
+  } catch {
+    return file;
+  }
+};
+
 const lstat = (file) => {
   try {
     return fs.lstatSync(file);
@@ -157,7 +167,8 @@ module.exports = ({ appRoot, projectRoot, outputDir }) => {
   const fontChains = entries
     .filter((entry) => FONT.test(entry))
     .map((entry) => linkChain(`${fontsSource}${path.sep}${entry}`));
-  const roots = [projectRoot, appRoot].flatMap((root) => [path.resolve(root), fs.realpathSync(root)]);
+  const roots = [projectRoot, appRoot].flatMap((root) => [path.resolve(root), fs.realpathSync.native(root)]);
+  const holdsRoot = (file) => roots.some((root) => contains(file, root) || contains(canonical(file), root));
   const watched = [
     ...linkChain(fontRoot),
     ...linkChain(fontsSource),
@@ -165,7 +176,7 @@ module.exports = ({ appRoot, projectRoot, outputDir }) => {
     ...fontChains
       .filter((chain) => !lstat(chain.at(-1))?.isSymbolicLink())
       .flatMap((chain) => chain.slice(0, -1).map(path.dirname)),
-  ].filter((file) => !file.includes('\n') && watchable(file) && !roots.some((root) => contains(file, root)));
+  ].filter((file) => !file.includes('\n') && watchable(file) && !holdsRoot(file));
 
   // RN writes this path into a Package.swift string without escaping. A path relative
   // to that manifest holds only folder names that this plugin chooses.
