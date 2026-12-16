@@ -78,13 +78,14 @@ const isDir = (file) => {
   }
 };
 
-// RN reads a watch path as a folder, a file, or absent. Anything else is always stale.
+// RN reads a watch path as a folder, a file, or absent (it follows links, so a
+// broken link is absent until it is fixed). Anything else is always stale.
 const watchable = (file) => {
   try {
     const stat = fs.statSync(file);
     return stat.isFile() || stat.isDirectory();
   } catch (error) {
-    return error.code === 'ENOENT';
+    return ['ENOENT', 'ENOTDIR', 'ELOOP'].includes(error.code);
   }
 };
 
@@ -147,7 +148,7 @@ const stage = (dir, tree, tmpDir) => {
   }
 };
 
-module.exports = ({ appRoot, projectRoot }) => {
+module.exports = ({ appRoot, projectRoot, outputDir }) => {
   const appPkg = JSON.parse(fs.readFileSync(path.join(projectRoot, 'package.json'), 'utf8'));
   const fontDir = appPkg.reactNativeVectorIcons?.fontDir;
   const fontDirName = typeof fontDir === 'string' && fontDir ? fontDir : 'rnvi-fonts';
@@ -195,8 +196,12 @@ module.exports = ({ appRoot, projectRoot }) => {
       .flatMap((chain) => chain.slice(0, -1).map(path.dirname)),
   ].filter((file) => !file.includes('\n') && watchable(file) && !roots.some((root) => contains(file, root)));
 
+  // RN writes this path into a Package.swift string without escaping. A path relative
+  // to that manifest holds only folder names that this plugin chooses.
+  const packagePath = outputDir ? path.relative(outputDir, packageDir).split(path.sep).join('/') : packageDir;
+
   return {
-    packageDependencies: [{ name, path: packageDir }],
+    packageDependencies: [{ name, path: packagePath }],
     productDependencies: [{ name, package: name }],
     watchPaths: [...new Set(watched)],
   };
