@@ -21,7 +21,7 @@ npx rnvi-update-plist package.json ios/AppName/Info.plist
 2. Open `ios/AppName/Info.plist` and verify that the property called **Fonts provided by application** (or **UIAppFonts** if opening the file in a text editor) is present and contains the expected entries. For example:
 
 <details>
-<summary>List of all available fonts that could be present in Info.plist</summary>
+<summary>Example of UIAppFonts entries in Info.plist</summary>
 
 ```xml
     <key>UIAppFonts</key>
@@ -40,7 +40,7 @@ npx rnvi-update-plist package.json ios/AppName/Info.plist
 cd ios && pod install
 ```
 
-4. Rebuild your app
+4. Rebuild your app. With CocoaPods, open and build `ios/AppName.xcworkspace`.
 
 ### iOS with Swift Package Manager
 
@@ -59,7 +59,7 @@ npx rnvi-update-plist package.json ios/AppName/Info.plist
 
 The command adds both entries for each font. iOS skips an entry if its file does not exist, so the same `Info.plist` works with CocoaPods and Swift Package Manager.
 
-2. Link the packages. Run `npx react-native spm add` for a new setup, or `npx react-native spm add --deintegrate` to move from CocoaPods. Run `npx react-native spm update` after you add or remove a package. With Swift Package Manager, open and build `ios/AppName.xcodeproj`, not the `.xcworkspace`.
+2. Link the packages. Run `npx react-native spm add` for a new setup, or `npx react-native spm add --deintegrate` to move from CocoaPods. These commands also copy the fonts of the packages in step 3. Run `npx react-native spm update` after you add or remove a package. With Swift Package Manager, open and build `ios/AppName.xcodeproj`, not the `.xcworkspace`.
 
 3. If you use a package with your own font files (`fontello`, `icomoon` or a Font Awesome Pro package), run these commands each time you change the fonts in `rnvi-fonts/`:
 

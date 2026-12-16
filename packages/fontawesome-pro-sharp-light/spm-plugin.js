@@ -57,10 +57,40 @@ const isFont = (dir, file) => {
   }
 };
 
-const contains = (dir, file) => !path.relative(dir, file).startsWith('..');
+const contains = (dir, file) => {
+  const relative = path.relative(dir, file);
+  return !path.isAbsolute(relative) && relative !== '..' && !relative.startsWith(`..${path.sep}`);
+};
+
+const lstat = (file) => {
+  try {
+    return fs.lstatSync(file);
+  } catch {
+    return undefined;
+  }
+};
+
+const isDir = (file) => {
+  try {
+    return fs.statSync(file).isDirectory();
+  } catch {
+    return false;
+  }
+};
+
+// RN reads a watch path as a folder, a file, or absent. Anything else is always stale.
+const watchable = (file) => {
+  try {
+    const stat = fs.statSync(file);
+    return stat.isFile() || stat.isDirectory();
+  } catch (error) {
+    return error.code === 'ENOENT';
+  }
+};
 
 // Resolves `file` one link at a time, in file system order (`..` after a link
-// goes up from the link target). Returns each link on the way and the final path.
+// goes up from the link target). Returns each link on the way and the final path,
+// or only the links when the chain does not end.
 const linkChain = (file) => {
   const links = [];
   let done = path.parse(file).root;
@@ -71,7 +101,7 @@ const linkChain = (file) => {
       done = path.dirname(done);
     } else if (part && part !== '.') {
       const next = path.join(done, part);
-      if (fs.lstatSync(next, { throwIfNoEntry: false })?.isSymbolicLink()) {
+      if (lstat(next)?.isSymbolicLink()) {
         links.push(next);
         const target = fs.readlinkSync(next);
         const root = path.parse(target).root;
@@ -82,7 +112,7 @@ const linkChain = (file) => {
       }
     }
   }
-  return [...links, done];
+  return links.length < 40 ? [...links, done] : links;
 };
 
 // The staged package belongs to the plugin. Entries are replaced by rename, so a
@@ -124,7 +154,7 @@ module.exports = ({ appRoot, projectRoot }) => {
   // No path.resolve: it removes `..` before the file system follows links.
   const fontRoot = path.isAbsolute(fontDirName) ? fontDirName : `${projectRoot}${path.sep}${fontDirName}`;
   const fontsSource = `${fontRoot}${path.sep}fontawesome-pro-sharp-light`;
-  if (!fs.statSync(fontsSource, { throwIfNoEntry: false })?.isDirectory()) {
+  if (!isDir(fontsSource)) {
     throw new Error(`${head} Custom fonts directory not found: ${fontsSource}`);
   }
 
@@ -149,13 +179,21 @@ module.exports = ({ appRoot, projectRoot }) => {
   );
 
   // RN syncs again when a watched path changes, appears or goes away. It reads a
-  // folder link as the link itself, so watch each link in a chain and the final
-  // path. RN stores one path per line. A folder that holds the project is never
-  // watched, because the build writes into it.
+  // folder link as the link itself, but follows a file link, so a font chain also
+  // watches the folder of each link. RN stores one path per line. A folder that
+  // holds the project is never watched, because the build writes into it.
+  const fontChains = entries
+    .filter((entry) => FONT.test(entry))
+    .map((entry) => linkChain(`${fontsSource}${path.sep}${entry}`));
   const roots = [projectRoot, appRoot].flatMap((root) => [path.resolve(root), fs.realpathSync(root)]);
-  const watched = [fontRoot, fontsSource, ...entries.map((entry) => `${fontsSource}${path.sep}${entry}`)]
-    .flatMap(linkChain)
-    .filter((file) => !file.includes('\n') && !roots.some((root) => contains(file, root)));
+  const watched = [
+    ...linkChain(fontRoot),
+    ...linkChain(fontsSource),
+    ...fontChains.flat(),
+    ...fontChains
+      .filter((chain) => !lstat(chain.at(-1))?.isSymbolicLink())
+      .flatMap((chain) => chain.slice(0, -1).map(path.dirname)),
+  ].filter((file) => !file.includes('\n') && watchable(file) && !roots.some((root) => contains(file, root)));
 
   return {
     packageDependencies: [{ name, path: packageDir }],

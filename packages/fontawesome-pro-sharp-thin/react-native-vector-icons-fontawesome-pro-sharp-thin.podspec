@@ -23,7 +23,9 @@ font_dir_name = 'rnvi-fonts' unless font_dir_name.is_a?(String) && !font_dir_nam
 
 # Copy custom fonts into the pod's fonts/ dir so s.resources can pick them up.
 # s.resources with paths outside the pod tree don't work reliably through symlinks.
-custom_fonts_src = project_root / font_dir_name / 'fontawesome-pro-sharp-thin'
+# File.join keeps `..`, so the file system resolves it after links, as Node does.
+font_root = Pathname.new(font_dir_name).absolute? ? font_dir_name : File.join(project_root.to_s, font_dir_name)
+custom_fonts_src = Pathname.new(File.join(font_root, 'fontawesome-pro-sharp-thin'))
 raise "#{head} Custom fonts directory not found: #{custom_fonts_src}" unless custom_fonts_src.directory?
 
 fonts = custom_fonts_src.children.select { |f| f.basename.to_s.match?(/\A[^.].*\.ttf\z/im) && f.file? }
