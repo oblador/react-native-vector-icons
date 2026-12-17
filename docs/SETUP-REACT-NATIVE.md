@@ -78,6 +78,34 @@ This needs more work, see details in [#1624](https://github.com/oblador/react-na
 
 ### Windows
 
+#### New architecture
+
+Windows looks the icon's font up by its family name among the fonts registered with it, so register each font with your app package:
+
+1. Copy the needed fonts from `node_modules/@react-native-vector-icons/<package>/fonts/*` to your app package's `Assets/Fonts/` folder and include them in the package as content.
+2. Register them in your `Package.appxmanifest`, inside `<Application>`:
+
+```xml
+<Package
+  ...
+  xmlns:uap4="http://schemas.microsoft.com/appx/manifest/uap/windows10/4"
+  IgnorableNamespaces="... uap4">
+  ...
+      <Extensions>
+        <uap4:Extension Category="windows.sharedFonts">
+          <uap4:SharedFonts>
+            <uap4:Font File="Assets\Fonts\Feather.ttf" />
+          </uap4:SharedFonts>
+        </uap4:Extension>
+      </Extensions>
+```
+
+3. Rebuild your project
+
+An icon set whose font family differs from its PostScript name needs `fontFamily` passed to `createIconSet` (see [Custom Fonts](../README.md#custom-fonts)).
+
+#### Old architecture
+
 1. Copy the needed fonts from `node_modules/react-native-vector-icons/Fonts/*` to `windows/<Project>/Assets/*`
 2. Open your solution on Visual Studio, right click on Assets, add Add Assets, then select your fonts, save and quit Visual Studio.
 3. Rebuild your project
