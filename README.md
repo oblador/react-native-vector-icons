@@ -122,10 +122,9 @@ Any [Text props](https://reactnative.dev/docs/text.html#props) and the following
 
 ### Accessibility
 
-An icon is hidden from screen readers (`aria-hidden`) unless it has an `accessibilityLabel` or `aria-label`, is
-`accessible`, has children, or sets `accessibilityElementsHidden`, `importantForAccessibility` or `aria-hidden`
-itself. Its glyph means nothing when read aloud, and it would otherwise end up in the spoken name of a button
-around it. Give an icon that stands on its own a label:
+On React Native 0.82 and newer, an icon with no label, role, press handler or other accessibility prop is hidden
+from screen readers, because its glyph means nothing read aloud. Give an icon that stands on its own a label, or
+set `aria-hidden={false}` to keep it visible:
 
 ```js
 <FontAwesomeFreeSolid name="trash" accessibilityLabel="Delete" accessibilityRole="image" />
