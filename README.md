@@ -120,6 +120,19 @@ Any [Text props](https://reactnative.dev/docs/text.html#props) and the following
 | **`name`**  | What icon to show, see Icon Explorer app or one of the links above.     | _None_      |
 | **`color`** | Color of the icon.                                                      | _Inherited_ |
 
+### Accessibility
+
+An icon is hidden from screen readers (`aria-hidden`) unless it has children, `accessible`, `screenReaderFocusable` or
+`disabled` set to `true`, or a prop that gives a screen reader something to say (label, hint, role, state, value, live
+region, accessibility actions), makes it pressable (`onPress`, `onLongPress`, `onStartShouldSetResponder`), or
+controls its visibility (`accessibilityElementsHidden`, `importantForAccessibility`). Give an icon that stands on its
+own a label, or set `aria-hidden={false}` to keep it visible to screen readers. An icon inside another `Text` becomes
+part of that text, so give the outer `Text` its own `accessibilityLabel`:
+
+```js
+<FontAwesomeFreeSolid name="trash" accessibilityLabel="Delete" accessibilityRole="image" />
+```
+
 ### Styling
 
 Since `Icon` builds on top of the `Text` component, most [style properties](https://reactnative.dev/docs/style.html) will work as expected, you might find it useful to play around with these:

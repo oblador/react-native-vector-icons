@@ -1,5 +1,5 @@
 import React, { forwardRef, type Ref, useEffect } from 'react';
-import { Platform, Text, type TextProps, type TextStyle } from 'react-native';
+import { type GestureResponderHandlers, Platform, Text, type TextProps, type TextStyle } from 'react-native';
 
 import { createIconSourceCache, type ImageResult } from './create-icon-source-cache';
 import { DEFAULT_ICON_COLOR, DEFAULT_ICON_SIZE } from './defaults';
@@ -29,6 +29,45 @@ export type IconProps<T> = TextProps & {
 };
 
 type GlyphMap = Record<string, number | string>;
+
+type IconAccessibilityProps = TextProps & Pick<GestureResponderHandlers, 'onStartShouldSetResponder'>;
+
+// Props that give a screen reader something to say, make the icon pressable, or control its visibility.
+const ACCESSIBILITY_INTENT_PROPS = [
+  'accessibilityLabel',
+  'aria-label',
+  'accessibilityLabelledBy',
+  'aria-labelledby',
+  'accessibilityHint',
+  'accessibilityRole',
+  'role',
+  'accessibilityState',
+  'aria-busy',
+  'aria-checked',
+  'aria-disabled',
+  'aria-expanded',
+  'aria-selected',
+  'accessibilityValue',
+  'aria-valuemax',
+  'aria-valuemin',
+  'aria-valuenow',
+  'aria-valuetext',
+  'accessibilityLiveRegion',
+  'aria-live',
+  'accessibilityActions',
+  'onAccessibilityAction',
+  'onPress',
+  'onLongPress',
+  'onStartShouldSetResponder',
+  'accessibilityElementsHidden',
+  'importantForAccessibility',
+] as const satisfies ReadonlyArray<keyof IconAccessibilityProps>;
+
+const hasAccessibilityIntent = (props: IconAccessibilityProps) =>
+  props.accessible === true ||
+  props.screenReaderFocusable === true ||
+  props.disabled === true ||
+  ACCESSIBILITY_INTENT_PROPS.some((key) => props[key] != null);
 
 export type IconComponent<GM extends GlyphMap> = React.FC<
   TextProps & {
@@ -138,8 +177,12 @@ export function createIconSet<GM extends GlyphMap>(
       color,
     };
 
+    const hasChildren = React.Children.toArray(children).some((child) => child !== '');
+    const isDecorative = !hasChildren && !hasAccessibilityIntent(props);
+
     const newProps: TextProps = {
       ...props,
+      'aria-hidden': props['aria-hidden'] ?? (isDecorative || undefined),
       style: [styleDefaults, style, styleOverrides, fontStyle],
       allowFontScaling,
     };
