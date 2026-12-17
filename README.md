@@ -194,7 +194,7 @@ const glyphMap = { "icon-name": 1234, test: "∆" };
 const Icon = createIconSet(glyphMap, {
   postScriptName: "FontName",
   fontFileName: "font-name.ttf",
-  fontFamily: "Font Name", // optional, the family name if it isn't the PostScript name. Used on Windows.
+  fontFamily: "Font Name", // optional, windows only: the family name if it isn't the PostScript name
   fontSource: require("../fonts/font-name.ttf"), // optional, required for dynamic loading. Can also be a local file uri.
 });
 ```
