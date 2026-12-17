@@ -14,6 +14,8 @@
     "resolveJsonModule": true,
     "isolatedModules": true,
     "noEmit": true,
+    "ignoreDeprecations": "6.0",
+    "noUncheckedSideEffectImports": false,
     "jsx": "react-jsx"
   },
   "include": ["src"]
