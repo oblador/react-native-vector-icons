@@ -1,5 +1,5 @@
 import React, { forwardRef, type Ref, useEffect } from 'react';
-import { Platform, Text, type TextProps, type TextStyle } from 'react-native';
+import { type GestureResponderHandlers, Platform, Text, type TextProps, type TextStyle } from 'react-native';
 
 import { createIconSourceCache, type ImageResult } from './create-icon-source-cache';
 import { DEFAULT_ICON_COLOR, DEFAULT_ICON_SIZE } from './defaults';
@@ -30,13 +30,42 @@ export type IconProps<T> = TextProps & {
 
 type GlyphMap = Record<string, number | string>;
 
-// An icon with none of these props is decorative: screen readers skip it.
-const ACCESSIBILITY_INTENT_PROP = /^(accessibility|aria-|on[A-Z])|^(role|href|tabIndex|importantForAccessibility)$/;
+type IconAccessibilityProps = TextProps & Pick<GestureResponderHandlers, 'onStartShouldSetResponder'>;
 
-const hasAccessibilityIntent = (props: TextProps & { focusable?: boolean }) =>
-  props.accessible === true ||
-  props.focusable === true ||
-  Object.entries(props).some(([key, value]) => value != null && ACCESSIBILITY_INTENT_PROP.test(key));
+// Props that give a screen reader something to say, make the icon pressable, or control its visibility.
+// An icon with none of them is decorative: screen readers skip it.
+const ACCESSIBILITY_INTENT_PROPS = [
+  'accessibilityLabel',
+  'aria-label',
+  'accessibilityLabelledBy',
+  'aria-labelledby',
+  'accessibilityHint',
+  'accessibilityRole',
+  'role',
+  'accessibilityState',
+  'aria-busy',
+  'aria-checked',
+  'aria-disabled',
+  'aria-expanded',
+  'aria-selected',
+  'accessibilityValue',
+  'aria-valuemax',
+  'aria-valuemin',
+  'aria-valuenow',
+  'aria-valuetext',
+  'accessibilityLiveRegion',
+  'aria-live',
+  'accessibilityActions',
+  'onAccessibilityAction',
+  'onPress',
+  'onLongPress',
+  'onStartShouldSetResponder',
+  'accessibilityElementsHidden',
+  'importantForAccessibility',
+] as const satisfies ReadonlyArray<keyof IconAccessibilityProps>;
+
+const hasAccessibilityIntent = (props: IconAccessibilityProps) =>
+  props.accessible === true || ACCESSIBILITY_INTENT_PROPS.some((key) => props[key] != null);
 
 export type IconComponent<GM extends GlyphMap> = React.FC<
   TextProps & {
