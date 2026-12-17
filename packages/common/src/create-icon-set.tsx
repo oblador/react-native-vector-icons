@@ -30,6 +30,13 @@ export type IconProps<T> = TextProps & {
 
 type GlyphMap = Record<string, number | string>;
 
+// An icon with none of these props is decorative: screen readers skip it.
+const ACCESSIBILITY_INTENT_PROP =
+  /^(accessib|aria-|on[A-Z])|^(role|href|tabIndex|focusable|importantForAccessibility)$/;
+
+const hasAccessibilityIntent = (props: object) =>
+  Object.entries(props).some(([key, value]) => value != null && ACCESSIBILITY_INTENT_PROP.test(key));
+
 export type IconComponent<GM extends GlyphMap> = React.FC<
   TextProps & {
     name: keyof GM;
@@ -138,25 +145,11 @@ export function createIconSet<GM extends GlyphMap>(
       color,
     };
 
-    // A glyph is a private-use character that means nothing read aloud.
-    const isDecorative =
-      children == null &&
-      !props.accessible &&
-      props.onPress == null &&
-      props.onLongPress == null &&
-      props.accessibilityRole == null &&
-      props.role == null &&
-      props.accessibilityLabel == null &&
-      props['aria-label'] == null &&
-      props.accessibilityLabelledBy == null &&
-      props['aria-labelledby'] == null &&
-      props.accessibilityElementsHidden == null &&
-      props.importantForAccessibility == null &&
-      props['aria-hidden'] == null;
+    const isDecorative = children == null && !hasAccessibilityIntent(props);
 
     const newProps: TextProps = {
-      'aria-hidden': isDecorative || undefined,
       ...props,
+      'aria-hidden': props['aria-hidden'] ?? (isDecorative || undefined),
       style: [styleDefaults, style, styleOverrides, fontStyle],
       allowFontScaling,
     };
