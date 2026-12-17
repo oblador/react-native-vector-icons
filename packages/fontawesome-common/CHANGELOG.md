@@ -1,3 +1,9 @@
+## 14.0.2 (2026-12-17)
+
+### 🧱 Updated Dependencies
+
+- Updated @react-native-vector-icons/common to 14.0.2
+
 ## 14.0.1 (2026-12-17)
 
 ### 🧱 Updated Dependencies

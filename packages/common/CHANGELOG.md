@@ -1,3 +1,16 @@
+## 14.0.2 (2026-12-17)
+
+### 🩹 Fixes
+
+- **windows:** ask for the font family on the new architecture ([#1936](https://github.com/oblador/react-native-vector-icons/pull/1936))
+- hide unlabelled icons from screen readers ([#1935](https://github.com/oblador/react-native-vector-icons/pull/1935))
+
+### ❤️ Thank You
+
+- Bron Davies @brondavies
+- Claude Opus 5.5
+- Vojtech Novak @vonovak
+
 ## 14.0.1 (2026-12-17)
 
 ### 🚀 Features
