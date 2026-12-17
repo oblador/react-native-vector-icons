@@ -31,10 +31,11 @@ export type IconProps<T> = TextProps & {
 type GlyphMap = Record<string, number | string>;
 
 // An icon with none of these props is decorative: screen readers skip it.
-const ACCESSIBILITY_INTENT_PROP =
-  /^(accessib|aria-|on[A-Z])|^(role|href|tabIndex|focusable|importantForAccessibility)$/;
+const ACCESSIBILITY_INTENT_PROP = /^(accessibility|aria-|on[A-Z])|^(role|href|tabIndex|importantForAccessibility)$/;
 
-const hasAccessibilityIntent = (props: object) =>
+const hasAccessibilityIntent = (props: TextProps & { focusable?: boolean }) =>
+  props.accessible === true ||
+  props.focusable === true ||
   Object.entries(props).some(([key, value]) => value != null && ACCESSIBILITY_INTENT_PROP.test(key));
 
 export type IconComponent<GM extends GlyphMap> = React.FC<
