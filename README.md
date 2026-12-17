@@ -122,12 +122,12 @@ Any [Text props](https://reactnative.dev/docs/text.html#props) and the following
 
 ### Accessibility
 
-An icon is hidden from screen readers (`aria-hidden`) unless it has children, `accessible={true}`, or a prop that
-gives a screen reader something to say (label, hint, role, state, value, live region, accessibility actions), makes
-it pressable (`onPress`, `onLongPress`, `onStartShouldSetResponder`), or controls its visibility
-(`accessibilityElementsHidden`, `importantForAccessibility`). Give an icon that stands on its own a label, or set
-`aria-hidden={false}` to keep it visible to screen readers. On iOS, a parent with no label still reads its children's
-text, so give a button its own `accessibilityLabel`:
+An icon is hidden from screen readers (`aria-hidden`) unless it has children, `accessible`, `screenReaderFocusable` or
+`disabled` set to `true`, or a prop that gives a screen reader something to say (label, hint, role, state, value, live
+region, accessibility actions), makes it pressable (`onPress`, `onLongPress`, `onStartShouldSetResponder`), or
+controls its visibility (`accessibilityElementsHidden`, `importantForAccessibility`). Give an icon that stands on its
+own a label, or set `aria-hidden={false}` to keep it visible to screen readers. An icon inside another `Text` becomes
+part of that text, so give the outer `Text` its own `accessibilityLabel`:
 
 ```js
 <FontAwesomeFreeSolid name="trash" accessibilityLabel="Delete" accessibilityRole="image" />

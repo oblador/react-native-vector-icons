@@ -33,7 +33,6 @@ type GlyphMap = Record<string, number | string>;
 type IconAccessibilityProps = TextProps & Pick<GestureResponderHandlers, 'onStartShouldSetResponder'>;
 
 // Props that give a screen reader something to say, make the icon pressable, or control its visibility.
-// An icon with none of them is decorative: screen readers skip it.
 const ACCESSIBILITY_INTENT_PROPS = [
   'accessibilityLabel',
   'aria-label',
@@ -65,7 +64,10 @@ const ACCESSIBILITY_INTENT_PROPS = [
 ] as const satisfies ReadonlyArray<keyof IconAccessibilityProps>;
 
 const hasAccessibilityIntent = (props: IconAccessibilityProps) =>
-  props.accessible === true || ACCESSIBILITY_INTENT_PROPS.some((key) => props[key] != null);
+  props.accessible === true ||
+  props.screenReaderFocusable === true ||
+  props.disabled === true ||
+  ACCESSIBILITY_INTENT_PROPS.some((key) => props[key] != null);
 
 export type IconComponent<GM extends GlyphMap> = React.FC<
   TextProps & {
@@ -175,7 +177,8 @@ export function createIconSet<GM extends GlyphMap>(
       color,
     };
 
-    const isDecorative = children == null && !hasAccessibilityIntent(props);
+    const hasChildren = React.Children.toArray(children).some((child) => child !== '');
+    const isDecorative = !hasChildren && !hasAccessibilityIntent(props);
 
     const newProps: TextProps = {
       ...props,
