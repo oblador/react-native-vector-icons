@@ -142,6 +142,13 @@ export default class extends Generator<Data, Arguments> {
 
     files.push(['font.podspec', `react-native-vector-icons-${data.packageName}.podspec`]);
 
+    if (data.copyCustomFonts) {
+      files.push('spm-plugin.js');
+    } else {
+      files.push('Package.swift');
+      files.push('ios/SwiftPM.c');
+    }
+
     if (data.customSrc === true) {
       // Do nothing
     } else if (data.customSrc) {
@@ -160,7 +167,7 @@ export default class extends Generator<Data, Arguments> {
     if (data.copyCustomFonts) {
       this.fs.write(
         this.destinationPath('.gitignore'),
-        "# Custom font files - copied from the app's rnvi-fonts/ at pod install time.\n# Ignored because these are user-provided or commercially licensed fonts.\nfonts/\n",
+        "# Custom font files - copied from the app's rnvi-fonts/ by pod install.\n# Ignored because these are user-provided or commercially licensed fonts.\nfonts/\n",
       );
     }
 

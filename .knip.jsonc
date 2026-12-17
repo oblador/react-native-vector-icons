@@ -93,7 +93,7 @@
       "ignoreDependencies": ["@fortawesome/fontawesome-free", "expo"]
     },
     "packages/fontawesome5-pro": {
-      "entry": ["src/index.{ts,tsx}", "src/static.{ts,tsx}"],
+      "entry": ["src/index.{ts,tsx}", "src/static.{ts,tsx}", "spm-plugin.js"],
       "ignoreDependencies": ["@react-native-vector-icons/fontawesome-common", "expo"]
     },
     "packages/fontawesome6": {
@@ -101,11 +101,16 @@
       "ignoreDependencies": ["@fortawesome/fontawesome-free", "expo"]
     },
     "packages/fontawesome6-pro": {
-      "entry": ["src/index.{ts,tsx}", "src/static.{ts,tsx}"],
+      "entry": ["src/index.{ts,tsx}", "src/static.{ts,tsx}", "spm-plugin.js"],
       "ignoreDependencies": ["@react-native-vector-icons/fontawesome-common", "expo"]
     },
     "packages/fontcustom-docker": {},
+    "packages/fontawesome-pro-*": {
+      "entry": ["src/index.{ts,tsx}", "src/static.{ts,tsx}", "spm-plugin.js"],
+      "ignoreDependencies": ["expo"]
+    },
     "packages/fontello": {
+      "entry": ["src/index.{ts,tsx}", "spm-plugin.js"],
       "ignoreDependencies": ["expo"]
     },
     "packages/fontisto": {
@@ -117,6 +122,7 @@
       "ignoreDependencies": ["foundation-icons", "expo"]
     },
     "packages/icomoon": {
+      "entry": ["src/index.{ts,tsx}", "spm-plugin.js"],
       "ignoreDependencies": ["expo"]
     },
     "packages/ionicons": {

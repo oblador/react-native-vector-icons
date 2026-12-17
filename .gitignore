@@ -55,3 +55,6 @@ android/generated
 
 # Diffenator
 diffenator
+
+# Swift Package Manager
+.build/
