@@ -1,6 +1,6 @@
 {
   "name": "@react-native-vector-icons/get-image",
-  "version": "14.0.0",
+  "version": "14.0.1",
   "description": "Glyph to png conversion for react native vector icons",
   "source": "./src/index.ts",
   "main": "./lib/commonjs/index.js",

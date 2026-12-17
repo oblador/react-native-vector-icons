@@ -1,6 +1,6 @@
 {
   "name": "@react-native-vector-icons/fontawesome",
-  "version": "14.0.0",
+  "version": "14.0.1",
   "description": "Fontawesome font for react native vector icons",
   "source": "./src/index.ts",
   "main": "./lib/module/index.js",

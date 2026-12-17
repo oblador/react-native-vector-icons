@@ -1,3 +1,14 @@
+## 14.0.1 (2026-12-17)
+
+### 🚀 Features
+
+- **ios:** support Swift Package Manager autolinking ([#1934](https://github.com/oblador/react-native-vector-icons/pull/1934))
+
+### ❤️ Thank You
+
+- Claude Opus 5.5
+- Vojtech Novak @vonovak
+
 # 14.0.0 (2026-10-19)
 
 This was a version bump only for @react-native-vector-icons/get-image to align it with other projects, there were no code changes.

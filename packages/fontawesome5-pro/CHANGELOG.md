@@ -1,3 +1,19 @@
+## 14.0.1 (2026-12-17)
+
+### 🚀 Features
+
+- **ios:** support Swift Package Manager autolinking ([#1934](https://github.com/oblador/react-native-vector-icons/pull/1934))
+
+### 🧱 Updated Dependencies
+
+- Updated @react-native-vector-icons/fontawesome-common to 14.0.1
+- Updated @react-native-vector-icons/common to 14.0.1
+
+### ❤️ Thank You
+
+- Claude Opus 5.5
+- Vojtech Novak @vonovak
+
 # 14.0.0 (2026-10-19)
 
 ### 🧱 Updated Dependencies

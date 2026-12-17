@@ -1,6 +1,6 @@
 {
   "name": "@react-native-vector-icons/fontawesome-pro-duotone-light",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Fontawesome Pro Duotone Light font for react native vector icons",
   "source": "./src/index.ts",
   "main": "./lib/module/index.js",
