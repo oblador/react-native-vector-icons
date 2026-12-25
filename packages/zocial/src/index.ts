@@ -11,12 +11,13 @@
 
 import { createIconSet } from '@react-native-vector-icons/common';
 
+import font from '../fonts/Zocial.ttf';
 import glyphMap from '../glyphmaps/Zocial.json';
 
 export const Zocial = createIconSet(glyphMap, {
   postScriptName: 'zocial',
   fontFileName: 'Zocial.ttf',
-  fontSource: require('../fonts/Zocial.ttf'),
+  fontSource: font,
 });
 
 export type ZocialIconName = keyof typeof glyphMap;

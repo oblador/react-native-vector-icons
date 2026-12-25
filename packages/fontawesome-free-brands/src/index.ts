@@ -11,12 +11,13 @@
 
 import { createIconSet } from '@react-native-vector-icons/common';
 
+import font from '../fonts/fa-brands-400.ttf';
 import glyphMap from '../glyphmaps/FontAwesomeFreeBrands.json';
 
 export const FontAwesomeFreeBrands = createIconSet(glyphMap, {
   postScriptName: 'FontAwesome7Brands-Regular',
   fontFileName: 'fa-brands-400.ttf',
-  fontSource: require('../fonts/fa-brands-400.ttf'),
+  fontSource: font,
 });
 
 export type FontAwesomeFreeBrandsIconName = keyof typeof glyphMap;

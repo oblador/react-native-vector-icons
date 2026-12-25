@@ -11,12 +11,13 @@
 
 import { createIconSet } from '@react-native-vector-icons/common';
 
+import font from '../fonts/Entypo.ttf';
 import glyphMap from '../glyphmaps/Entypo.json';
 
 export const Entypo = createIconSet(glyphMap, {
   postScriptName: 'Entypo',
   fontFileName: 'Entypo.ttf',
-  fontSource: require('../fonts/Entypo.ttf'),
+  fontSource: font,
 });
 
 export type EntypoIconName = keyof typeof glyphMap;

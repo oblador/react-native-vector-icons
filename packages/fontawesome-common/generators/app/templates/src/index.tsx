@@ -13,6 +13,11 @@ import { Platform, type TextStyle } from 'react-native';
 import { createIconSet, DEFAULT_ICON_COLOR, DEFAULT_ICON_SIZE } from '@react-native-vector-icons/common';
 
 <% upperDefaultStyleName = meta.defaultStyleName.charAt(0).toUpperCase() + meta.defaultStyleName.slice(1) -%>
+<% if (!locals.isStatic && !packageName.endsWith('-pro')) { -%>
+<% meta.styleNames.sort().forEach((styleName) => { -%>
+import <%= styleName %>Font from '../fonts/<%= meta.styles[styleName].name %>';
+<% }) -%>
+<% } -%>
 <% meta.styleNames.sort().forEach((styleName) => { -%>
 import <%= styleName %>GM from '../glyphmaps/<%= className %>_<%= styleName %>.json';
 <% }) -%>
@@ -36,7 +41,7 @@ const <%= upperStyleName %>Icon = createIconSet(<%= styleName %>GM, {
   postScriptName: '<%= family %>',
   fontFileName: '<%= name %>',
 <% if (!locals.isStatic && !packageName.endsWith('-pro')) { -%>
-  fontSource: require('../fonts/<%= name %>'),
+  fontSource: <%= styleName %>Font,
 <% } -%>
   fontStyle: fontStyle('<%= weight %>')
 });

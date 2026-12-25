@@ -11,12 +11,13 @@
 
 import { createIconSet } from '@react-native-vector-icons/common';
 
+import font from '../fonts/SimpleLineIcons.ttf';
 import glyphMap from '../glyphmaps/SimpleLineIcons.json';
 
 export const SimpleLineIcons = createIconSet(glyphMap, {
   postScriptName: 'simple-line-icons',
   fontFileName: 'SimpleLineIcons.ttf',
-  fontSource: require('../fonts/SimpleLineIcons.ttf'),
+  fontSource: font,
 });
 
 export type SimpleLineIconsIconName = keyof typeof glyphMap;

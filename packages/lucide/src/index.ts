@@ -11,12 +11,13 @@
 
 import { createIconSet } from '@react-native-vector-icons/common';
 
+import font from '../fonts/Lucide.ttf';
 import glyphMap from '../glyphmaps/Lucide.json';
 
 export const Lucide = createIconSet(glyphMap, {
   postScriptName: 'Lucide',
   fontFileName: 'Lucide.ttf',
-  fontSource: require('../fonts/Lucide.ttf'),
+  fontSource: font,
 });
 
 export type LucideIconName = keyof typeof glyphMap;

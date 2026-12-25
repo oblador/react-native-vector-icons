@@ -11,12 +11,13 @@
 
 import { createIconSet } from '@react-native-vector-icons/common';
 
+import font from '../fonts/Ionicons.ttf';
 import glyphMap from '../glyphmaps/Ionicons.json';
 
 export const Ionicons = createIconSet(glyphMap, {
   postScriptName: 'Ionicons',
   fontFileName: 'Ionicons.ttf',
-  fontSource: require('../fonts/Ionicons.ttf'),
+  fontSource: font,
 });
 
 export type IoniconsIconName = keyof typeof glyphMap;

@@ -145,6 +145,7 @@ export default class extends Generator<Data, Arguments> {
     if (data.copyCustomFonts) {
       files.push('spm-plugin.js');
     } else {
+      files.push('ttf.d.ts');
       files.push('Package.swift');
       files.push('ios/SwiftPM.c');
     }

@@ -12,6 +12,9 @@ import { Platform, type TextStyle } from 'react-native';
 
 import { createIconSet, DEFAULT_ICON_COLOR, DEFAULT_ICON_SIZE } from '@react-native-vector-icons/common';
 
+import brandFont from '../fonts/FontAwesome6_Brands.ttf';
+import regularFont from '../fonts/FontAwesome6_Regular.ttf';
+import solidFont from '../fonts/FontAwesome6_Solid.ttf';
 import brandGM from '../glyphmaps/FontAwesome6_brand.json';
 import regularGM from '../glyphmaps/FontAwesome6_regular.json';
 import solidGM from '../glyphmaps/FontAwesome6_solid.json';
@@ -32,7 +35,7 @@ const fontStyle = (fontWeight: TextStyle['fontWeight']) =>
 const RegularIcon = createIconSet(regularGM, {
   postScriptName: 'FontAwesome6Free-Regular',
   fontFileName: 'FontAwesome6_Regular.ttf',
-  fontSource: require('../fonts/FontAwesome6_Regular.ttf'),
+  fontSource: regularFont,
   fontStyle: fontStyle('400')
 });
 export type FontAwesome6RegularIconName = keyof typeof regularGM;
@@ -40,7 +43,7 @@ export type FontAwesome6RegularIconName = keyof typeof regularGM;
 const SolidIcon = createIconSet(solidGM, {
   postScriptName: 'FontAwesome6Free-Solid',
   fontFileName: 'FontAwesome6_Solid.ttf',
-  fontSource: require('../fonts/FontAwesome6_Solid.ttf'),
+  fontSource: solidFont,
   fontStyle: fontStyle('900')
 });
 export type FontAwesome6SolidIconName = keyof typeof solidGM;
@@ -48,7 +51,7 @@ export type FontAwesome6SolidIconName = keyof typeof solidGM;
 const BrandIcon = createIconSet(brandGM, {
   postScriptName: 'FontAwesome6Brands-Regular',
   fontFileName: 'FontAwesome6_Brands.ttf',
-  fontSource: require('../fonts/FontAwesome6_Brands.ttf'),
+  fontSource: brandFont,
   fontStyle: fontStyle('400')
 });
 export type FontAwesome6BrandIconName = keyof typeof brandGM;
