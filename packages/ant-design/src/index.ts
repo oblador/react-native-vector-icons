@@ -11,12 +11,13 @@
 
 import { createIconSet } from '@react-native-vector-icons/common';
 
+import font from '../fonts/AntDesign.ttf';
 import glyphMap from '../glyphmaps/AntDesign.json';
 
 export const AntDesign = createIconSet(glyphMap, {
   postScriptName: 'AntDesign',
   fontFileName: 'AntDesign.ttf',
-  fontSource: require('../fonts/AntDesign.ttf'),
+  fontSource: font,
 });
 
 export type AntDesignIconName = keyof typeof glyphMap;

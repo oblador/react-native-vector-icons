@@ -11,12 +11,13 @@
 
 import { createIconSet } from '@react-native-vector-icons/common';
 
+import font from '../fonts/EvilIcons.ttf';
 import glyphMap from '../glyphmaps/EvilIcons.json';
 
 export const EvilIcons = createIconSet(glyphMap, {
   postScriptName: 'EvilIcons',
   fontFileName: 'EvilIcons.ttf',
-  fontSource: require('../fonts/EvilIcons.ttf'),
+  fontSource: font,
 });
 
 export type EvilIconsIconName = keyof typeof glyphMap;

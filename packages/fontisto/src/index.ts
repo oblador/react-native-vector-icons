@@ -11,12 +11,13 @@
 
 import { createIconSet } from '@react-native-vector-icons/common';
 
+import font from '../fonts/Fontisto.ttf';
 import glyphMap from '../glyphmaps/Fontisto.json';
 
 export const Fontisto = createIconSet(glyphMap, {
   postScriptName: 'fontisto',
   fontFileName: 'Fontisto.ttf',
-  fontSource: require('../fonts/Fontisto.ttf'),
+  fontSource: font,
 });
 
 export type FontistoIconName = keyof typeof glyphMap;

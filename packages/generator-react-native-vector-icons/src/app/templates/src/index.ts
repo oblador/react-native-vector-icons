@@ -11,13 +11,16 @@
 
 import { createIconSet } from '@react-native-vector-icons/<%= commonPackage %>';
 
+<% if (!copyCustomFonts) { -%>
+import font from '../fonts/<%= fontFileName %>.ttf';
+<% } -%>
 import glyphMap from '../glyphmaps/<%= className %>.json';
 
 export const <%= className %> = createIconSet(glyphMap, {
   postScriptName: '<%= postScriptName %>',
   fontFileName: '<%= fontFileName %>.ttf',
 <% if (!copyCustomFonts) { -%>
-  fontSource: require('../fonts/<%= fontFileName %>.ttf'),
+  fontSource: font,
 <% } -%>
 });
 
