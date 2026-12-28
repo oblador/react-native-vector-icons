@@ -4,6 +4,7 @@ import {
   type HTMLProps,
   memo,
   useCallback,
+  useEffect,
   useLayoutEffect,
   useRef,
   useState,
@@ -13,6 +14,7 @@ import './App.css';
 import IconFamilies from './generated/glyphmapIndex.json';
 
 const WAITING_INTERVAL = 300;
+const COPIED_DURATION = 1800;
 
 type Match = { family: string; names: string[] };
 
@@ -91,7 +93,7 @@ const SearchBar = ({ onSubmit }: { onSubmit: (text?: string) => void }) => {
         <form className="Search-Form" onSubmit={handleSubmit}>
           {/* Clicking the Label focuses the cursor onto the form input */}
           <label htmlFor="Search-Input" className="Search-Label">
-            <Icon family="FontAwesome" name="search" className="Search-Icon" />
+            <Icon family="FontAwesome5" name="search" className="Search-Icon" />
           </label>
           <input
             type="text"
@@ -107,12 +109,37 @@ const SearchBar = ({ onSubmit }: { onSubmit: (text?: string) => void }) => {
   );
 };
 
-const renderIcon = (family: string, name: string) => (
-  <div className="Result-Icon-Container" key={name}>
-    <Icon family={family} name={name} className="Result-Icon" />
-    <h4 className="Result-Icon-Name">{name}</h4>
-  </div>
-);
+const IconCard = ({ family, name }: { family: string; name: string }) => {
+  const [copied, setCopied] = useState(false);
+  const timerRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+
+  useEffect(() => () => clearTimeout(timerRef.current), []);
+
+  const handleClick = useCallback(async () => {
+    try {
+      await navigator.clipboard.writeText(name);
+    } catch {
+      // Clipboard is unavailable (e.g. insecure origin); leave the card unchanged.
+      return;
+    }
+    setCopied(true);
+    clearTimeout(timerRef.current);
+    timerRef.current = setTimeout(() => setCopied(false), COPIED_DURATION);
+  }, [name]);
+
+  return (
+    <button type="button" className="Result-Icon-Container" title={`Copy "${name}"`} onClick={handleClick}>
+      <Icon family={family} name={name} className="Result-Icon" />
+      <span className="Result-Icon-Name">{name}</span>
+      <span
+        className={copied ? 'Result-Icon-Status Result-Icon-Status--copied' : 'Result-Icon-Status'}
+        aria-live="polite"
+      >
+        {copied ? 'Copied!' : 'Click to copy'}
+      </span>
+    </button>
+  );
+};
 
 const renderMatch = ({ family, names }: Match) => (
   <div className="Result-Row" key={family}>
@@ -120,7 +147,11 @@ const renderMatch = ({ family, names }: Match) => (
       {family}
     </h2>
 
-    <div className="Result-List">{names.map((name) => renderIcon(family, name))}</div>
+    <div className="Result-List">
+      {names.map((name) => (
+        <IconCard key={name} family={family} name={name} />
+      ))}
+    </div>
   </div>
 );
 
