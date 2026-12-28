@@ -151,6 +151,23 @@ By combining some of these you can create for example :
 ![type](https://cloud.githubusercontent.com/assets/378279/7667570/33817554-fc0d-11e4-9ad7-4eb60139cfb7.png)
 ![star](https://cloud.githubusercontent.com/assets/378279/7667569/3010dd7e-fc0d-11e4-9696-cb721fe8e98d.png)
 
+### RTL mirroring
+
+Icon glyphs are not flipped automatically in right-to-left (RTL) layouts. Mirror only directional icons — such as back/forward arrows, reply, or send — by applying a horizontal flip when `I18nManager.isRTL` is true:
+
+```js
+import { I18nManager } from "react-native";
+import { FontAwesomeFreeSolid } from "@react-native-vector-icons/fontawesome-free-solid";
+
+<FontAwesomeFreeSolid
+  name="arrow-left"
+  size={30}
+  style={{ transform: [{ scaleX: I18nManager.isRTL ? -1 : 1 }] }}
+/>;
+```
+
+Do not mirror logos, media controls (for example, play), clocks, checkmarks, or other icons whose meaning does not depend on reading direction. If an icon set provides a dedicated RTL variant of an icon, prefer that variant over flipping the LTR glyph. Apply the transform to a standalone icon; transforms may not take effect on an icon nested inline inside a `Text` component.
+
 ## Usage as PNG Image/Source Object
 
 Convenient way to plug this in into other components that rely on bitmap images rather than scalable vector icons.
