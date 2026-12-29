@@ -1,3 +1,13 @@
+## 22.0.3 (2026-12-29)
+
+### 🩹 Fixes
+
+- load fonts with import so webpack 5 can run the icon packages ([#1938](https://github.com/oblador/react-native-vector-icons/pull/1938), [#1937](https://github.com/oblador/react-native-vector-icons/issues/1937))
+
+### ❤️ Thank You
+
+- Metin @m3tinbekar
+
 ## 22.0.2 (2026-12-17)
 
 ### 🧱 Updated Dependencies

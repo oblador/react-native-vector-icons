@@ -1,3 +1,9 @@
+## 14.0.3 (2026-12-29)
+
+### 🧱 Updated Dependencies
+
+- Updated @react-native-vector-icons/fontawesome-common to 14.0.3
+
 ## 14.0.2 (2026-12-17)
 
 ### 🧱 Updated Dependencies
