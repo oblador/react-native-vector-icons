@@ -79,14 +79,12 @@
   },
   "dependencies": {
     "jscodeshift": "^17.3.0",
-    "plist": "^3.1.0",
     "resolve-from": "^5.0.0",
     "semver": "^7.7.1"
   },
   "devDependencies": {
     "@types/jest": "^30.0.0",
     "@types/jscodeshift": "^17.3.0",
-    "@types/plist": "^3.0.5",
     "@types/semver": "^7.7.1",
     "del-cli": "^7.0.0",
     "jest": "^30.3.0",

@@ -274,9 +274,6 @@ importers:
       jscodeshift:
         specifier: ^17.3.0
         version: 17.3.0(@babel/preset-env@7.29.2(@babel/core@7.29.0))
-      plist:
-        specifier: ^3.1.0
-        version: 3.1.0
       resolve-from:
         specifier: ^5.0.0
         version: 5.0.0
@@ -290,9 +287,6 @@ importers:
       '@types/jscodeshift':
         specifier: ^17.3.0
         version: 17.3.0
-      '@types/plist':
-        specifier: ^3.0.5
-        version: 3.0.5
       '@types/semver':
         specifier: ^7.7.1
         version: 7.7.1
@@ -4894,9 +4888,6 @@ packages:
 
   '@types/picomatch@4.0.3':
     resolution: {integrity: sha512-iG0T6+nYJ9FAPmx9SsUlnwcq1ZVRuCXcVEvWnntoPlrOpwtSTKNDC9uVAxTsC3PUvJ+99n4RpAcNgBbHX3JSnQ==}
-
-  '@types/plist@3.0.5':
-    resolution: {integrity: sha512-E6OCaRmAe4WDmWNsL/9RMqdkkzDCY1etutkflWk4c+AcjDU07Pcz1fQwTX0TQz+Pxqn9i4L1TU3UFpjnrcDgxA==}
 
   '@types/prettier@2.7.3':
     resolution: {integrity: sha512-+68kP9yzs4LMp7VNh8gdzMSPZFL44MLGqiHWvttYJe+6qnuVr4Ek9wSBQoveqY/r+LwjCcU29kNVkidwim+kYA==}
@@ -16573,11 +16564,6 @@ snapshots:
   '@types/parse-json@4.0.2': {}
 
   '@types/picomatch@4.0.3': {}
-
-  '@types/plist@3.0.5':
-    dependencies:
-      '@types/node': 24.12.0
-      xmlbuilder: 15.1.1
 
   '@types/prettier@2.7.3': {}
 
