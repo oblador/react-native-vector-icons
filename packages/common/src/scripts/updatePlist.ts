@@ -3,9 +3,9 @@
 import fs from 'node:fs';
 
 import pc from 'picocolors';
-import * as plist from 'plist';
 
 import { getPlistFonts } from './common';
+import { readUIAppFonts, writeUIAppFonts } from './infoPlist';
 
 const packageJsonFilename = process.argv[2];
 if (!packageJsonFilename) {
@@ -21,9 +21,7 @@ const fonts = getPlistFonts(packageJsonFilename);
 console.log(`Found ${fonts.length} font entries`);
 
 const infoPlistContent = fs.readFileSync(infoPlistFilename, 'utf8');
-const infoPlist = plist.parse(infoPlistContent) as Record<string, string[]>;
-
-const plistFonts = new Set(infoPlist.UIAppFonts || []);
+const plistFonts = new Set(readUIAppFonts(infoPlistContent));
 const providedFonts = new Set(fonts);
 
 let hasChanges = false;
@@ -46,11 +44,9 @@ plistFonts.forEach((font) => {
   }
 });
 
-// Update Info.plist if there were changes
+// Update Info.plist if there were changes, leaving the rest of the file as it is
 if (hasChanges) {
-  infoPlist.UIAppFonts = Array.from(plistFonts);
-  const trailingNewline = infoPlistContent.endsWith('\n') ? '\n' : '';
-  const updatedInfoPlistContent = plist.build(infoPlist, { indent: '\t', offset: -1 }) + trailingNewline;
+  const updatedInfoPlistContent = writeUIAppFonts(infoPlistContent, Array.from(plistFonts));
 
   fs.writeFileSync(infoPlistFilename, updatedInfoPlistContent, 'utf8');
 }
