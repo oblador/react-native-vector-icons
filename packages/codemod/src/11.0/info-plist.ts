@@ -1,7 +1,7 @@
 import { execSync } from 'node:child_process';
 import fs from 'node:fs';
 
-import plist from 'plist';
+import * as plist from 'plist';
 
 const fonts = [
   'AntDesign.ttf',
