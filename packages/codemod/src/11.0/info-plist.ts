@@ -1,7 +1,8 @@
-import { execSync } from 'node:child_process';
 import fs from 'node:fs';
 
 import plist from 'plist';
+
+import { findFiles } from '../findFiles';
 
 const fonts = [
   'AntDesign.ttf',
@@ -39,7 +40,12 @@ const fonts = [
 ];
 
 export default () => {
-  const file = execSync('find ios -name Info.plist | grep -v Tests').toString().trim();
+  const infoPlists = findFiles('ios', (name) => name === 'Info.plist').filter((file) => !file.includes('Tests'));
+  const [file] = infoPlists;
+  if (!file || infoPlists.length > 1) {
+    throw new Error(`Expected one Info.plist in ios, found ${infoPlists.length}`);
+  }
+
   const obj = plist.parse(fs.readFileSync(file, 'utf8')) as { UIAppFonts: string[] };
 
   // delete fonts that match list
