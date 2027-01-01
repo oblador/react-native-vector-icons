@@ -1,5 +1,7 @@
-import { execSync } from 'node:child_process';
 import fs from 'node:fs';
+import path from 'node:path';
+
+import { findFiles } from '../findFiles';
 
 const deletableFonts = [
   'AntDesign.ttf',
@@ -41,13 +43,10 @@ const moveableFonts = [
 ];
 
 export default () => {
-  const files = execSync('find android/app/src/main/assets/fonts -name "*.ttf"')
-    .toString()
-    .split('\n')
-    .map((line) => line.trim());
+  const files = findFiles('android/app/src/main/assets/fonts', (name) => name.endsWith('.ttf'));
 
   console.log('Removing unused fonts');
-  const toDelete = files.filter((file) => deletableFonts.includes(file.replace(/.*\//, '')));
+  const toDelete = files.filter((file) => deletableFonts.includes(path.basename(file)));
   toDelete.forEach((file) => {
     console.log(` - Removing ${file}`);
     fs.rmSync(file);
@@ -55,10 +54,10 @@ export default () => {
 
   console.log('Moving Pro fonts');
 
-  const toMove = files.filter((file) => moveableFonts.includes(file.replace(/.*\//, '')));
+  const toMove = files.filter((file) => moveableFonts.includes(path.basename(file)));
   fs.mkdirSync('rnvi-fonts', { recursive: true });
   toMove.forEach((file) => {
     console.log(` - Removing ${file}`);
-    fs.renameSync(file, `rnvi-fonts/${file.replace(/.*\//, '')}`);
+    fs.renameSync(file, `rnvi-fonts/${path.basename(file)}`);
   });
 };
